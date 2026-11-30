@@ -21,7 +21,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { withRetries } from './retry.mjs';
+import { withRetries, readAgainIfOdd, describePage } from './retry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'data', 'menus.json');
@@ -470,8 +470,15 @@ async function main() {
       continue;
     }
     try {
-      const html = await getPage(cfg);
-      const { menuDate, items, note: readNote } = readers[cfg.reader](html, today);
+      // Fetch and read together, so a page that comes back without its menu gets one more try.
+      const { menuDate, items, note: readNote } = await readAgainIfOdd(async () => {
+        const html = await getPage(cfg);
+        try {
+          return readers[cfg.reader](html, today);
+        } catch (err) {
+          throw Object.assign(err, { unexpectedPage: true, pageText: html });
+        }
+      }, { label: cfg.id, wait: FIXTURES ? 0 : undefined });
       const cleanItems = items.filter((i) => i.text).map((i) => (i.diet ? { text: i.text, diet: i.diet } : { text: i.text }));
       // Only a real menu replaces what we have. If the site shows nothing for today
       // (not posted yet, or a redesign broke the reader), keep the last menu we had;
@@ -483,7 +490,7 @@ async function main() {
       const prevDate = prev && prev.menuDate && prev.menuDate <= today ? prev.menuDate : '';
       if (!cleanItems.length || !menuDate || menuDate > today || menuDate < prevDate || daysBetween(menuDate, today) > 7) {
         const keep = recent(prev);
-        places.push(keep ? { ...prev, ...base, note: cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
+        places.push(keep ? { ...prev, ...base, note: prev.note || cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
         console.log(`${cfg.id}: nothing new for ${today}; ${keep ? `keeping the menu from ${prev.menuDate}` : 'no recent menu to keep'}`);
         places[places.length - 1].problem = `${today}: page read, but no menu for today`;
         continue;
@@ -502,7 +509,8 @@ async function main() {
       failures++;
       const keep = recent(prev);
       console.warn(`${cfg.id}: could not read (${err.message}); ${keep ? 'keeping the last menu we had' : 'no recent menu to keep'}`);
-      places.push(keep ? { ...prev, ...base, note: cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
+      if (err.unexpectedPage) console.warn(`${cfg.id}: what the site sent on the last try: ${describePage(err.pageText)}`);
+      places.push(keep ? { ...prev, ...base, note: prev.note || cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
       // Kept in the data file so a failing reader can be spotted without the run logs.
       places[places.length - 1].problem = `${today}: ${err.message}`.slice(0, 200);
     }
