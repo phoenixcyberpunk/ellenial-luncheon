@@ -9,19 +9,19 @@
       "lon": 11.94633,
       "kind": "daily",
       "menuDate": "2026-11-30",
-      "readAt": "2026-11-30T08:20:11.811Z",
+      "readAt": "2026-11-30T10:20:12.108Z",
       "items": [
         {
-          "text": "Water: Pommes Anna - bakad fisk - blåmusselsås - svartpepparolja - kräm på rostad vitlök och palsternacka - romansallad - krasse - riven lagrad hårdost"
+          "text": "Water: Pommes Anna - bakad fisk - vitvinssås - svartpepparolja - kräm på rostad vitlök och palsternacka - romansallad - krasse - riven lagrad hårdost"
         },
         {
-          "text": "Fire: Grillat kycklinglår med jordnötssås - salladslök - koriander –jasminris - syrad gurksallad - limeklyfta & inlagd chili"
+          "text": "Fire: Grillat kycklinglår med jordnötssås - koriander –jasminris - syrad gurksallad - limeklyfta & inlagd chili"
         },
         {
-          "text": "Metal: Rimmad bakad fläsksida - pumpapuré med ras el hanout -picklad pumpa - rostad pumpa – rostad potatis - smulad fetaost -kryddig fläskssky - dill"
+          "text": "Metal: Rimmad bakad fläsksida - pumpapuré med ras el hanout -picklad pumpa - rostad pumpa – rostad potatis -kryddig fläskssky - dill"
         },
         {
-          "text": "Earth: Spicy sichuan noodles – shanxinudlar - rå chili – koriander – rostad lök - \"malakryddad\" millow",
+          "text": "Earth: Spicy sichuan noodles – shanxinudlar - rå chili – koriander – rostad lök - \"malakryddad\" millow (vegan)",
           "diet": "veg"
         }
       ],
@@ -37,25 +37,25 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-11-30",
-      "readAt": "2026-11-30T08:20:11.811Z",
+      "readAt": "2026-11-30T10:20:12.108Z",
       "items": [
         {
           "text": "Veckans special: Taco Bowl –Kryddig nötfärs med ris serveras med massa goda tacogrönsaker, salsa &"
         },
         {
-          "text": "Veckans special: varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
+          "text": "Veckans special: varm ostsås smaksatt med jalapeños toppas med friterade nachochips"
         },
         {
           "text": "Veckans special: VEG Taco Bowl –Kryddig ärtfärs med ris serveras med massa goda tacogrönsaker, salsa"
         },
         {
-          "text": "Veckans special: & varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
+          "text": "Veckans special: & varm ostsås smaksatt med jalapeños toppas med friterad nachochips"
         },
         {
-          "text": "Kött: Kooperativets klassiska Köttbullemåndag på kalv med potatispuré, gräddsås, rårörda"
+          "text": "Kött: Kooperativets klassiska Köttbullemåndag på kalv med potatispuré smaksatt med lagrad cheddar,"
         },
         {
-          "text": "Kött: lingon, pressgurka"
+          "text": "Kött: gräddsås, rårörda lingon & pressgurka"
         },
         {
           "text": "Fisk: Pocherad torsk serveras med gräslöksstompad potatis, vitvinssås, rostad panko och"
@@ -70,7 +70,7 @@
           "text": "Indisk: Chicken Alomonds and coriander – Indisk kycklinggryta med mandel & koriander serveras med basmatiris, yoghurt & papadum CHILI 3/5"
         },
         {
-          "text": "Världen: Smörstekt Gnocchi med krämig tryffel & svampveloute toppad med vitlöks grillad kycklingfile, rucola & parmesan"
+          "text": "Världen: Souvlaki Charcoal-grilled farm pork served on pita bread, tangy red cabbage with feta cream, crispy onions, green chili oil, roasted tomatoes, and parsley"
         },
         {
           "text": "Vegetarisk: Stir Fried Garlic and Pepper Tofu – Wokad tofu i sötsyrlig soyasås med rostad vitlök & peppar, rostad paprika & brynt lök serveras med jasminris, rostad lök, sesam & koriander",
