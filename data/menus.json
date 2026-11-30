@@ -8,25 +8,24 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T08:20:11.811Z",
       "items": [
         {
-          "text": "Fire: Open faced chicken burrito – rice and beans – spicy pulled chicken – mango & habanero salsa - ostkräm - syrad lök - koriander – sallad"
+          "text": "Water: Pommes Anna - bakad fisk - blåmusselsås - svartpepparolja - kräm på rostad vitlök och palsternacka - romansallad - krasse - riven lagrad hårdost"
         },
         {
-          "text": "Water: Gräddig räkpasta - vitlöksstekta vannameiräkor - citronzest – chili – persilja – pangratatto"
+          "text": "Fire: Grillat kycklinglår med jordnötssås - salladslök - koriander –jasminris - syrad gurksallad - limeklyfta & inlagd chili"
         },
         {
-          "text": "Metal: Bouef bourguignon på högrev – potatispure - rödvinssås - bacon - syltlök - champinjoner – pommes alumettes"
+          "text": "Metal: Rimmad bakad fläsksida - pumpapuré med ras el hanout -picklad pumpa - rostad pumpa – rostad potatis - smulad fetaost -kryddig fläskssky - dill"
         },
         {
-          "text": "Earth: Matvete \"taboulleh\" – grillad halloumi - kikärtscréme - fetaost - granatäpple - babyspenat (veganskt alternativ finns här)",
+          "text": "Earth: Spicy sichuan noodles – shanxinudlar - rå chili – koriander – rostad lök - \"malakryddad\" millow",
           "diet": "veg"
         }
       ],
-      "note": "Earth is the vegetarian station.",
-      "problem": "2026-11-30: page read, but no menu for today"
+      "note": "Earth is the vegetarian station."
     },
     {
       "id": "kooperativet",
@@ -38,10 +37,10 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-11-30",
-      "readAt": "2026-11-30T05:20:14.882Z",
+      "readAt": "2026-11-30T08:20:11.811Z",
       "items": [
         {
-          "text": "Veckans special: Taco Bowl –Kryddig kycklingfärs med ris serveras med massa goda tacogrönsaker, salsa &"
+          "text": "Veckans special: Taco Bowl –Kryddig nötfärs med ris serveras med massa goda tacogrönsaker, salsa &"
         },
         {
           "text": "Veckans special: varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
@@ -53,7 +52,7 @@
           "text": "Veckans special: & varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
         },
         {
-          "text": "Kött: Kooperativets klassiska Köttbullemåndag på nötfärs med potatispuré, gräddsås, rårörda"
+          "text": "Kött: Kooperativets klassiska Köttbullemåndag på kalv med potatispuré, gräddsås, rårörda"
         },
         {
           "text": "Kött: lingon, pressgurka"
@@ -78,8 +77,7 @@
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-11-30: no day sections found"
+      "note": ""
     },
     {
       "id": "bistrot",
@@ -107,8 +105,7 @@
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-11-30: week heading not found"
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -119,19 +116,18 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T08:20:11.811Z",
       "items": [
         {
-          "text": "biffgryta serveras med svamp, kanelrostade morötter och saffranskräm"
+          "text": "Stekt majskyckling serveras med klyftpotatis, brysselkål, gräddsås och lingon"
         },
         {
-          "text": "tofuwok serveras med ris, rostade mandelflakes och srirachadressing",
+          "text": "Griljerad halloumi serveras med rostade rotfrukter, brysselkål och saffranskräm",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-11-30: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "oishii",
@@ -266,8 +262,7 @@
           "diet": "vegan"
         }
       ],
-      "note": "",
-      "problem": "2026-11-30: \"Nästa Veckas Meny\" tab not found"
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
