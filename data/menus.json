@@ -25,7 +25,8 @@
           "diet": "veg"
         }
       ],
-      "note": "Earth is the vegetarian station."
+      "note": "Earth is the vegetarian station.",
+      "problem": "2026-11-30: page read, but no menu for today"
     },
     {
       "id": "kooperativet",
@@ -36,34 +37,45 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T05:20:14.882Z",
       "items": [
         {
-          "text": "Veckans special: French Style Caramelized Onion and Chili Ramen – Udonnudlar i sötsyrlig buljong smaksatt med karamelliserad lök, toppas med pak choi, sticklök, böngroddar, 67graders ägg, chili & misoolja, nattbakad gårdsgris & koriander"
+          "text": "Veckans special: Taco Bowl –Kryddig kycklingfärs med ris serveras med massa goda tacogrönsaker, salsa &"
         },
         {
-          "text": "Veg: French Style Caramelized Onion and Chili Ramen – Udonnudlar i sötsyrlig buljong smaksatt med karamelliserad lök, toppas med pak choi, sticklök, böngroddar, 67graders ägg, chili & misoolja, friterad tofu & koriander",
+          "text": "Veckans special: varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
+        },
+        {
+          "text": "Veckans special: VEG Taco Bowl –Kryddig ärtfärs med ris serveras med massa goda tacogrönsaker, salsa"
+        },
+        {
+          "text": "Veckans special: & varm ostsås smaksatt med jalapeños toppas med friterad tortilla"
+        },
+        {
+          "text": "Kött: Kooperativets klassiska Köttbullemåndag på nötfärs med potatispuré, gräddsås, rårörda"
+        },
+        {
+          "text": "Kött: lingon, pressgurka"
+        },
+        {
+          "text": "Fisk: Pocherad torsk serveras med gräslöksstompad potatis, vitvinssås, rostad panko och"
+        },
+        {
+          "text": "Fisk: örtsallad"
+        },
+        {
+          "text": "Thai: Stir Fried Garlic and Pepper Chicken – Wokad kyckling i sötsyrlig sojasås med rostad vitlök, peppar, rostad paprika & brynt lök serveras med jasminris, rostad lök, sesam & koriander"
+        },
+        {
+          "text": "Indisk: Chicken Alomonds and coriander – Indisk kycklinggryta med mandel & koriander serveras med basmatiris, yoghurt & papadum CHILI 3/5"
+        },
+        {
+          "text": "Världen: Smörstekt Gnocchi med krämig tryffel & svampveloute toppad med vitlöks grillad kycklingfile, rucola & parmesan"
+        },
+        {
+          "text": "Vegetarisk: Stir Fried Garlic and Pepper Tofu – Wokad tofu i sötsyrlig soyasås med rostad vitlök & peppar, rostad paprika & brynt lök serveras med jasminris, rostad lök, sesam & koriander",
           "diet": "veg"
-        },
-        {
-          "text": "Kött: Fredagsgrillen – gårdsgris, potatisgratäng, rödvinssås & bea så klart!!"
-        },
-        {
-          "text": "Fisk: Vinpocherad torsk serveras med potatispuré, vitvinssås, gröna ärtor samt citron och örtsallad"
-        },
-        {
-          "text": "Thai: Friterade kyckling Dumplings i krämig gröncurry smaksatt med limeblad serveras med grillad pak chuy och jasminris & koriander"
-        },
-        {
-          "text": "Vegetarisk: Friterade vegetariska Dumplings i krämig gröncurry smaksatt med limeblad serveras med grillad pak chuy och jasminris & koriander",
-          "diet": "veg"
-        },
-        {
-          "text": "Indisk: Indisk Chicken Tikka Masala– Indisk currygryta med kyckling med rostad mandel serveras med pickelsmajonnäs, basmatiris & koriander och Naan"
-        },
-        {
-          "text": "Världen: En favorit i repris – American Dirty Fries – Frasiga pommes smaksatt med jävligt god Grillkrydda toppad med nattbakad högrev, varm ostsås smaksatt med jalapeños samt Pico de Gallo, rostadlök & koriander"
         }
       ],
       "note": ""
@@ -77,20 +89,20 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T05:20:14.882Z",
       "items": [
         {
-          "text": "Nötfärsbiff · Café de parissås – Potatisgratäng – Bakad tomat"
+          "text": "Viltfärsbiff · Kantarellsås – Potatis & rotselleripuré – Lingon – Persilja"
         },
         {
-          "text": "Havets Wallenbergare · Brynt smör – Pepparrot – Ärtor – Potatispuré"
+          "text": "Pocherad Torsk · Rödbetor – Kapris – Schalottenlök – Brynt smör – Dillkokt potatis"
         },
         {
-          "text": "Veckans: kycklingpasta · Dragonsås – Portabello – Champinjoner – Grana padano – Rucola"
+          "text": "Veckans: Röktlax pasta · Tagliatelle – Vitvinsås – Spenat – Grana padano"
         },
         {
-          "text": "Pannoumiburgare",
+          "text": "Cannelloni · Svamp & färskost – Tryffelsås – Grana padano – Rucola",
           "diet": "veg"
         }
       ],
@@ -116,7 +128,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-11-30: page read, but no menu for today"
     },
     {
       "id": "oishii",
@@ -138,20 +151,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T05:20:14.882Z",
       "items": [
         {
-          "text": "Fisk: Skaldjuröverbakad torskfile med vitvinssås och kokt broccoli, serveras med potatismos."
+          "text": "Fisk: Champinjongratinerad koljafile med bacon, vitlök och vitvinssås, serveras med kokt potatis."
         },
         {
-          "text": "Kött: Ostfylld schnitzel med timjansky och gröna ärtor, rostad potatis samt klassiska tillbehör."
+          "text": "Kött: Köttbullar på kalvfärs med gräddsås och rårörda lingon, serveras med pressgurka och potatismos."
         },
         {
-          "text": "Pad Thai: Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
+          "text": "Fried chicken: Friterad kyckling med chilimajo och jordnötssås, serveras med morot- och vitkålssallad samt jasminris."
         },
         {
-          "text": "Vegetarisk: Friterad dumplings med röd curry i kokosmjölk med paprika, lök, bambuskott och limeblad serveras med jasminris.",
+          "text": "Vegetarisk: Friterad dumplings med chili mayo och jordnötssås, serveras med morot och vitkålssallad samt jasminris.",
           "diet": "veg"
         },
         {
@@ -237,18 +250,18 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T05:20:14.882Z",
       "items": [
         {
-          "text": "Malvani Chicken · kycklingfilé i sås av kokoskräm, röd chili och Malvani masala"
+          "text": "Tandoori Tikka Boti · kycklingfilé marinerad i lime, yoghurt och tandoori masala, i tandoorisås"
         },
         {
-          "text": "Fish Tikka · marinerad, grillad laxfilé i husets kryddor, med tandoorisås"
+          "text": "Lamb Punjabi Curry · lamm i sås av lök, tomat, paprika, ingefära, koriander och grön chili"
         },
         {
-          "text": "Mix Veg Korma · säsongens grönsaker i krämig kormasås med kokosmjölk och nötter",
-          "diet": "veg"
+          "text": "Baingan Mirch Masala · aubergine, paprika, tomat, kryddor och koriander",
+          "diet": "vegan"
         }
       ],
       "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
@@ -389,18 +402,18 @@
       "price": "124 kr",
       "includes": "salad buffet, coffee and soft ice cream",
       "kind": "daily",
-      "menuDate": "2026-11-27",
-      "readAt": "2026-11-27T14:51:24.238Z",
+      "menuDate": "2026-11-30",
+      "readAt": "2026-11-30T05:20:14.882Z",
       "items": [
         {
-          "text": "Vegetarian ramen · dumplings, boiled egg, pak choi, noodles",
+          "text": "Green curry · Soy mince, Stir-fried vegetables, Egg noodles, Coriander",
           "diet": "veg"
         },
         {
-          "text": "Coq au vin chicken fillet · potato puree, butter tossed haricots verts"
+          "text": "\"Marry Me\" Chicken · parmesan mashed potatoes, roasted green beans"
         },
         {
-          "text": "Salmon · savoy cabbage & bean creamy colcannon, browned butter"
+          "text": "Fish Florentine · Thyme roasted potatoes, Pickled pomegranate"
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
