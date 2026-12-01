@@ -56,10 +56,15 @@ export function assess(prevData, nowData, now) {
     if (place.kind !== 'daily') continue;
     const err = hardError(place, date);
     const prevErr = hardError(prevById[place.id], date);
-    const fresh = place.menuDate === date && !place.problem;
+    // hasToday: the card shows today's menu (perhaps kept from an earlier run today).
+    // fresh: today's menu AND the last read worked, the only state that closes an issue.
+    // Today's menu with one failed read is "wait and see" (30 Nov: a late 17:43 run got
+    // one HTTP 500 from Masala and wrongly alerted "No menu for today").
+    const hasToday = place.menuDate === date;
+    const fresh = hasToday && !place.problem;
     if (err && prevErr) {
       out.push({ id: place.id, name: place.name, url: place.url, state: 'alert', reason: `The reader couldn't read their site twice in a row today: ${err}. Their site has probably changed.` });
-    } else if (!fresh && weekday <= 5 && time >= LATE_FROM) {
+    } else if (!hasToday && weekday <= 5 && time >= LATE_FROM) {
       const why = err ? `the last read failed (${err})` : 'their page loads, but the reader finds no menu for today';
       out.push({ id: place.id, name: place.name, url: place.url, state: 'alert', reason: `No menu for today at ${time}: ${why}. They may be late or closed, or their site has changed.` });
     } else if (fresh) {

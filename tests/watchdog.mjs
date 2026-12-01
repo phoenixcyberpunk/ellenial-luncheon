@@ -22,6 +22,10 @@ t('no menu 11:07 -> alert', states([], [place({ menuDate: '2026-11-20', problem:
 t('no menu twice is not a hard error', states([place({ problem: `${D}: page read, but no menu for today` })], [place({ problem: `${D}: page read, but no menu for today` })], mon('09:07')), []);
 t('weekend, no menu -> nothing', states([], [place({ menuDate: '2026-11-20' })], { date: '2026-11-28', time: '12:00', weekday: 6 }), []);
 t('Bistrot case (future date kept) 11:07 -> alert', states([], [place({ menuDate: '2026-11-27', problem: `${D}: page read, but no menu for today` })], mon('11:07')), ['alert']);
+t('Masala case: today\'s menu kept, one HTTP 500 at 17:43 -> wait', states([place({})], [place({ problem: `${D}: HTTP 500` })], mon('17:43')), []);
+t('today\'s menu kept, one landmark miss after 11:00 -> wait', states([place({})], [place({ problem: `${D}: page read, but no menu for today` })], mon('11:37')), []);
+t('today\'s menu kept, HTTP 500 twice -> alert', states([place({ problem: `${D}: HTTP 500` })], [place({ problem: `${D}: HTTP 500` })], mon('17:43')), ['alert']);
+t('alert text never says "No menu" when today\'s menu is there', assess({ places: [place({ problem: `${D}: HTTP 500` })] }, { places: [place({ problem: `${D}: HTTP 500` })] }, mon('17:43'))[0].reason.startsWith('No menu'), false);
 t('stockholm time', stockholmNow(new Date('2026-11-23T10:07:00Z')), { date: D, time: '11:07', weekday: 1 });
 
 console.log(failed ? `${failed} failed` : 'All passed');

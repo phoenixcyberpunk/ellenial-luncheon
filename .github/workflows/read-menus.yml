@@ -33,13 +33,29 @@ jobs:
   read:
     runs-on: ubuntu-latest
     steps:
+      # GitHub sometimes starts a scheduled run hours late (30 Nov: 17:43; 20 Nov: 16:13).
+      # Those late runs caused a false alert and once stored next week's menu as today's,
+      # so a scheduled run that starts at 13:00 Stockholm or later reads nothing.
+      # Manual runs (workflow_dispatch, also used by the Cloudflare backup timer) and pushes always run.
+      - name: Skip late scheduled runs
+        id: window
+        run: |
+          hour=$(TZ=Europe/Stockholm date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" -ge 13 ]; then
+            echo "Scheduled run started late ($(TZ=Europe/Stockholm date +%H:%M) Stockholm), outside the morning window: skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.window.outputs.skip != 'true'
       - uses: actions/setup-node@v4
+        if: steps.window.outputs.skip != 'true'
         with:
           node-version: 20
       - name: Read menus
+        if: steps.window.outputs.skip != 'true'
         run: node scripts/read-menus.mjs
       - name: Watchdog (email via a GitHub issue when a site seems to have changed)
+        if: steps.window.outputs.skip != 'true'
         continue-on-error: true   # alerts must never stop menus from being saved
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -48,6 +64,7 @@ jobs:
           git show HEAD:data/menus.json > "$RUNNER_TEMP/prev-menus.json" 2>/dev/null || echo '{"places":[]}' > "$RUNNER_TEMP/prev-menus.json"
           node scripts/watchdog.mjs "$RUNNER_TEMP/prev-menus.json"
       - name: Save menus if they changed
+        if: steps.window.outputs.skip != 'true'
         run: |
           if [ -z "$(git status --porcelain -- data/menus.json data/menu-images)" ]; then
             echo "No changes"
