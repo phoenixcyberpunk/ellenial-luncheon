@@ -37,7 +37,7 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-12-02",
-      "readAt": "2026-12-02T09:20:18.133Z",
+      "readAt": "2026-12-02T10:20:14.276Z",
       "items": [
         {
           "text": "Veckans special: Taco Bowl –Kryddig nötfärs med ris serveras med massa goda tacogrönsaker, salsa &"
@@ -67,7 +67,7 @@
           "text": "Indisk: Chicken Tikka Masala– Indisk currygryta med kyckling med rostad mandel serveras med"
         },
         {
-          "text": "Indisk: mango chutney, basmatiris & koriander och papadum"
+          "text": "Indisk: mango chutney, basmatiris & koriander och naan"
         },
         {
           "text": "Världen: Kooperativets club sandwich på kolgrillad kycklingfile i rostat surdegsbröd, tomatsallad,"
@@ -80,7 +80,7 @@
           "diet": "veg"
         },
         {
-          "text": "Vegetarisk: rostad mandel serveras med pickelsmajonnäs, basmatiris & koriander och Naan",
+          "text": "Vegetarisk: rostad mandel serveras med pickelsmajonnäs, basmatiris, koriander och Naan",
           "diet": "veg"
         }
       ],
