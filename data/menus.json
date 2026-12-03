@@ -8,8 +8,8 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
           "text": "Fire: Saras berömda chili på högrev - ris – creme fraiche – inlagd jalapeno – riven cheddar"
@@ -18,10 +18,10 @@
           "text": "Water: Ångad uer - gravad citronmajo - brynt smör - pepparrot - sauterad svartkål - schalottenlök - kokt potatis - dill & gurka"
         },
         {
-          "text": "Metal: Onsdagsschnitzeln - Fläskschnitzel - krämig potatissallad – picklade senapsfrön - kapris - rödlök - sardell – persilja – citron"
+          "text": "Metal: Husmanstorsdag: Biff a la lindström - rostad potatis - örtsmör - haricots vert – stekt ägg - kalvsky"
         },
         {
-          "text": "Earth: Spicy sichuan noodles – shanxinudlar - rå chili – koriander – rostad lök - \"malakryddad\" millow",
+          "text": "Earth: Svart ris - tom yam majonnäs - syrad morot - isad daikon - koriander - rökt tofu - salladslök - picklad röd chili - strimlad rödkål",
           "diet": "veg"
         }
       ],
@@ -36,8 +36,8 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-02T10:20:14.276Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
           "text": "Veckans special: Taco Bowl –Kryddig nötfärs med ris serveras med massa goda tacogrönsaker, salsa &"
@@ -52,36 +52,32 @@
           "text": "Veckans special: & varm ostsås smaksatt med jalapeños toppas med friterad nachochips"
         },
         {
-          "text": "Kött: Kooperativets Biffstroganoff med brynta champinjoner toppad med syrad grädde och persilja"
+          "text": "Kött: Berras Taverna – Lammfärsbiffar med tzatziki, rosmarin rostad mandelpotatis & tomatsky"
         },
         {
-          "text": "Kött: serveras med krämigt potatismos"
+          "text": "Fisk: Friterad fisk serveras med rostad klyftpotatis, skagenröra samt citron och örtsallad"
         },
         {
-          "text": "Fisk: Stekt panerad sejfile serveras med potatismos, rostad grönsaksröra samt citron och örter"
+          "text": "Thai: Tonkatsu style – kycklingfile panerad i panko och friteras toppas på jasminris med krämigt"
         },
         {
-          "text": "Thai: Chicken karaage – Friterad kyckling kryddad med kooperativets hemliga krydda, servers med soja gurka, chilimajonnäs samt jasminris & koriander"
+          "text": "Thai: ägg serveras med tonkatsusås & koriander"
         },
         {
-          "text": "Indisk: Chicken Tikka Masala– Indisk currygryta med kyckling med rostad mandel serveras med"
-        },
-        {
-          "text": "Indisk: mango chutney, basmatiris & koriander och naan"
-        },
-        {
-          "text": "Världen: Kooperativets club sandwich på kolgrillad kycklingfile i rostat surdegsbröd, tomatsallad,"
-        },
-        {
-          "text": "Världen: picklad rödlök, bacon, avokadokräm & stekt ägg samt frasiga pommes"
-        },
-        {
-          "text": "Vegetarisk: Samosa Tikka Masala– Indisk currygryta med friterade fyllda potatisknyten toppas med",
+          "text": "Vegetarisk: Kooperativets klassiska Butter Haloumi– indisk gryta med friterad haloumi serveras med rostad mandel, koriander, Naan samt feffakräm 1/5",
           "diet": "veg"
         },
         {
-          "text": "Vegetarisk: rostad mandel serveras med pickelsmajonnäs, basmatiris, koriander och Naan",
-          "diet": "veg"
+          "text": "Indisk: Kooperativets klassiska Butter Chicken – indisk gryta med kyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
+        },
+        {
+          "text": "Umamiburger: 2.0-Hamburgare på högrev toppad med cheddarost i briochebröd med"
+        },
+        {
+          "text": "Umamiburger: tryffelmajonnäs toppas sen med svampduxell smaksatt med soya samt krispigsallad och"
+        },
+        {
+          "text": "Umamiburger: frasiga parmesanpommes"
         }
       ],
       "note": ""
@@ -95,14 +91,17 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
-          "text": "Nattbakat Högrev · Svamprisotto – Tryffelsky – Ruccola"
+          "text": "Schnitzel · Spetskålsallad med sesam – Tonkatsusås – Jasminris – Koriander"
         },
         {
-          "text": "Pocherad fångst · Skaldjurssås – Räkor – Musslor - Duchessepotatis – Dill"
+          "text": "Halstrad fångst · Risotto – Fänkål – Citron – Vitvinssås – Rucola"
+        },
+        {
+          "text": "Torsdags Dessert!"
         },
         {
           "text": "Veckans: Röktlax pasta · Tagliatelle – Vitvinsås – Spenat – Grana padano"
@@ -123,11 +122,11 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
-          "text": "Färskostbakad kyckling serveras med rostade rotfrukter och rödvinssås med rosmarin"
+          "text": "lax serveras med saffranskokt potatis, svartkål och fänkålssås"
         },
         {
           "text": "Griljerad halloumi serveras med rostade rotfrukter, brysselkål och saffranskräm",
@@ -156,20 +155,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
-          "text": "Fisk: Husets Fish and chips med tartarsås, serveras med rödlök, riven grana padano och ärtskott."
+          "text": "Fisk: Husets fiskgratäng smaksatt med bladspenat och vitvinssås, toppad med skaldjur serveras med potatismos."
         },
         {
-          "text": "Kött: Texas chili gryta på högrev, serveras med ris, gräddfil, tortillabröd och ruccolasallad."
+          "text": "Kött: Wallenbergare med gräddsås och rårörda lingon, serveras med pressgurka och potatismos."
         },
         {
-          "text": "Asiatisk: (Pad Thai) Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
+          "text": "Asiatisk: Crispy duck med tamarindsås och grönsaker, serveras med jasminris."
         },
         {
-          "text": "Vegetarisk: Vegetarisk dumplings med röd curry i kokosmjölk med grönsaker och limeblad serveras med jasminris.",
+          "text": "Vegetarisk: Tofu med tamarindsås och grönsaker, serveras med jasminris.",
           "diet": "veg"
         },
         {
@@ -255,18 +254,18 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
-          "text": "Chicken Chettinad · sydindisk kycklinggryta i pepprig kryddblandning med kokos"
+          "text": "Aam Chicken · kycklingfilé i fruktig sås med kokosmjölk, mango, mynta och grön chili"
         },
         {
-          "text": "Keema Matter · kryddstark gryta med lammfärs och gröna ärtor"
+          "text": "Kolhapuri Gosht · het lammrätt med svartpeppar, kokosmjölk och koriander"
         },
         {
-          "text": "Pancharatan Dal · linsgryta på fem sorters linser med spiskummin, vitlök och koriander",
-          "diet": "vegan"
+          "text": "Paneer Khumbi Masala · paneer och svamp i mustig tomat- och löksås",
+          "diet": "veg"
         }
       ],
       "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
@@ -407,18 +406,18 @@
       "price": "124 kr",
       "includes": "salad buffet, coffee and soft ice cream",
       "kind": "daily",
-      "menuDate": "2026-12-02",
-      "readAt": "2026-12-01T23:39:20.852Z",
+      "menuDate": "2026-12-03",
+      "readAt": "2026-12-03T04:47:03.805Z",
       "items": [
         {
-          "text": "Beetroot- and carrot patty · tabbouleh, roasted sunflower seeds, mint yoghurt",
+          "text": "Mushroom- and asparagus stroganoff · rice, roasted hazelnuts",
           "diet": "veg"
         },
         {
-          "text": "Sesame crusted chicken · szechuan sauce, steamed rice, wok fresh veggies, spring onions salad"
+          "text": "Breaded schnitzel · Café de Paris whipped butter, Potato Salad, Capers, Red wine sauce"
         },
         {
-          "text": "Lemon baked haddock · sauteed chard, browned butter mashed potatoes, lemon sauce, roasted onions"
+          "text": "Baked haddock · Potato gratin, Zucchini & blue cheese sauce, Broccoli- and almond salad"
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
