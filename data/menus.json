@@ -37,31 +37,31 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-12-07",
-      "readAt": "2026-12-07T05:20:15.319Z",
+      "readAt": "2026-12-07T08:20:12.692Z",
       "items": [
         {
-          "text": "Veckans special: Beef and Muchroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med nattbakad högrev, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
+          "text": "Veckans special: Beef and Mushroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med nattbakad högrev, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
         },
         {
-          "text": "Veckans special: Oumph and Muchroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med oumph, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
+          "text": "Veckans special: Oumph and Mushroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med oumph, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
         },
         {
           "text": "Kött: Kooperativets klassiska Köttbullemåndag på nötfärs med potatispuré, kantarellsås, rårörda lingon & saltgurka"
         },
         {
-          "text": "Fisk: Lättrimmad torsk serveras med potatis & jordärtskockspure, brynt smör och champinjoner samt citron och örter"
+          "text": "Fisk: Skinnhalstrad kolja serveras med potatis & jordärtskockspure, brynt smör, champinjoner, citron och örter"
         },
         {
           "text": "Thai: Chicken green curry – wokad kyckling med grönsaker i gröncurry med kokosmjölk serveras med jasminris & koriander"
         },
         {
-          "text": "Indisk: Chicken Alomonds and coriander – Indisk kycklinggryta med mandel & koriander serveras med basmatiris, yoghurt & garlic Naan CHILI 3/5"
+          "text": "Indisk: Murgh Masala – indisk gryta med kyckling serveras med basmatiris, mangochutney, smörat naan & koriander"
         },
         {
-          "text": "Världen: Vedeldad kycklingfile med parmesanpotatis, örtaioli & rödvinssås"
+          "text": "Världen: Vedeldad kycklingfilé med parmesanpotatis, örtaioli & rödvinssås"
         },
         {
-          "text": "Vegetarisk: quorn green curry – wokad quorn med grönsaker i gröncurry med kokosmjölk serveras med jasminris & koriander CHILI 2/5",
+          "text": "Vegetarisk: Quorn green curry – wokad quorn med grönsaker i gröncurry med kokosmjölk serveras med jasminris & koriander CHILI 2/5",
           "diet": "veg"
         }
       ],
