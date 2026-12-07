@@ -139,20 +139,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-04",
-      "readAt": "2026-12-04T05:49:28.701Z",
+      "menuDate": "2026-12-07",
+      "readAt": "2026-12-07T07:20:13.728Z",
       "items": [
         {
-          "text": "Fisk: Smörstekt torskfile med skagensås och marinerad fänkål, serveras med potatismos."
+          "text": "Fisk: Pocherad torskfile med rödbetor, kapris och skirat smör serveras med färsk pepparrot och potatismos."
         },
         {
-          "text": "Kött: Rygggbiff med grönpepparsås och majskolv, serveras med rostad potatis."
+          "text": "Kött: Köttbullar på kalvfärs med gräddsås och rårörda lingon, serveras med pressgurka och potatismos."
         },
         {
-          "text": "Pad Thai: Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
+          "text": "Fried chicken: Friterad kyckling med chilimajo och jordnötssås, serveras med morot- och vitkålssallad samt jasminris."
         },
         {
-          "text": "Vegetarisk: Friterad dumplings med panang curry i kokosmjölk med paprika, lök, bambuskott och limeblad serveras med jasminris.",
+          "text": "Vegetarisk: Friterad dumplings med chili mayo och jordnötssås, serveras med morot och vitkålssallad samt jasminris.",
           "diet": "veg"
         },
         {
@@ -166,8 +166,7 @@
           "text": "Phở: Vietnamesisk nudelsoppa med biff, koriander, gräslök, lök, böngroddar, chili, thai basilika, serveras med lime, hoisinsås och srirachasås."
         }
       ],
-      "note": "",
-      "problem": "2026-12-07: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "missf",
