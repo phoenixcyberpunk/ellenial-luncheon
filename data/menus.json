@@ -104,19 +104,18 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-04",
-      "readAt": "2026-12-04T05:49:28.701Z",
+      "menuDate": "2026-12-07",
+      "readAt": "2026-12-07T15:54:05.752Z",
       "items": [
         {
-          "text": "Gräddig gryta med fläskytterfilé och äpple serveras med potatis och svartvinbärsgelé"
+          "text": "PEstobakad kyckling serveras med tomatgnocchi, grönkål, broccoli och creme fraiche"
         },
         {
-          "text": "Griljerad halloumi serveras med rostade rotfrukter, brysselkål och saffranskräm",
+          "text": "Rostade morötter med tryffel serveras med palsternackspuré, tranbär, chevrésmul, valnötter och senapsdressing",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-07: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "oishii",
