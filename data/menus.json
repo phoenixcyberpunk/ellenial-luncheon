@@ -76,25 +76,24 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-04",
-      "readAt": "2026-12-04T05:49:28.701Z",
+      "menuDate": "2026-12-07",
+      "readAt": "2026-12-07T10:20:16.074Z",
       "items": [
         {
-          "text": "Nattbakad Karré · Bearnaisesås – Rödvinssky – Bakad tomat – Klyftpotatis"
+          "text": "Biff a la Lindström · Rödbetor – Kapris – Stekt ägg – Rödvinssky – Stekt potatis"
         },
         {
-          "text": "Halstrad fångst · Fläderhollandaise – Bakad morot – Ruccola - Rostad potatis"
+          "text": "Pocherad Torsk · Rostad broccoli & blomkål – Vitvinssås – Dilkokt potatis"
         },
         {
-          "text": "Veckans: Röktlax pasta · Tagliatelle – Vitvinsås – Spenat – Grana padano"
+          "text": "Veckans: Pytt Bellman · Senapsgrädde – Stekt ägg – Rödbetor – Persilja"
         },
         {
-          "text": "Pannoumiburgare",
+          "text": "Gnocchi · Tomat – Chili – Citron – Persilja – Brynt smör – Grana padano – Rucola",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-07: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "cuckoosnest",
