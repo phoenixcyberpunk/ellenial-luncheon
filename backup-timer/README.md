@@ -2,7 +2,7 @@
 
 GitHub's own timer sometimes skips the menu reader's runs (on Monday 23 Nov 2026 it started none).
 This Cloudflare Worker is the backup. On weekdays at :20 and :50, 06:20–11:50 Stockholm time, it asks
-GitHub whether the reader has started in the last 40 minutes. If not, it starts the reader. On a
+GitHub whether the reader has started in the last 25 minutes. If not, it starts the reader. On a
 normal morning it does nothing. It costs 0 kr (Cloudflare's free plan) and handles no user data.
 
 - Code: `worker.js` (the decision is the `decide()` function). Tests: `node tests/backup-timer.mjs`.

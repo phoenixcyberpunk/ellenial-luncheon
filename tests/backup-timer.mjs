@@ -19,6 +19,8 @@ t('no runs today -> start', decide(mon0920, [run('2026-11-20T15:13:47Z')]).start
 t('no runs at all -> start', decide(mon0920, []).start, true);
 t('run 13 min ago -> wait', decide(mon0920, [run('2026-11-23T08:07:00Z')]).start, false);
 t('run 43 min ago -> start', decide(mon0920, [run('2026-11-23T07:37:00Z')]).start, true);
+t('own run 30 min ago (GitHub silent) -> start', decide(mon0920, [run('2026-11-23T07:50:00Z')]).start, true);
+t('run 24 min ago -> wait', decide(mon0920, [run('2026-11-23T07:56:00Z')]).start, false);
 t('run queued -> wait', decide(mon0920, [run('2026-11-23T06:00:00Z', 'queued')]).start, false);
 t('run in progress -> wait', decide(mon0920, [run('2026-11-23T06:00:00Z', 'in_progress')]).start, false);
 

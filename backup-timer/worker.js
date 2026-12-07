@@ -2,8 +2,10 @@
 //
 // GitHub's own timer sometimes skips the reader's half-hourly runs (Monday 23 Nov 2026
 // it started none at all). This Cloudflare Worker wakes on weekday mornings at :20 and
-// :50 and asks GitHub: has the reader started in the last 40 minutes? If not, it starts
-// it. On a normal morning it does nothing. A run with nothing new changes nothing, so an
+// :50 and asks GitHub: has the reader started in the last 25 minutes? If not, it starts
+// it. On a normal morning it does nothing. (25, not 40: with 40 it stood down at :50 after
+// its own :20 run, so on days GitHub runs nothing the reader ran only hourly. On 7 Dec 2026
+// Cuckoo's Nest posted at 11:27 and the menu was never read.) A run with nothing new changes nothing, so an
 // extra start is harmless.
 //
 // Needs one secret, GITHUB_TOKEN: a fine-grained GitHub token for this repo only, with
@@ -11,7 +13,7 @@
 
 const REPO = 'phoenixcyberpunk/ellenial-luncheon';
 const WORKFLOW = 'read-menus.yml';
-const QUIET_MINUTES = 40;          // a run started this recently means all is well
+const QUIET_MINUTES = 25;          // a run started this recently means all is well
 const WINDOW = { from: '06:15', to: '11:55' }; // Stockholm time, weekdays
 
 // Stockholm weekday (1 = Monday … 7 = Sunday) and "HH:MM" for a moment in time.
