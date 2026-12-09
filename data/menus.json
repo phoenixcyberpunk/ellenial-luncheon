@@ -37,7 +37,7 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-12-09",
-      "readAt": "2026-12-09T05:20:15.750Z",
+      "readAt": "2026-12-09T10:20:14.281Z",
       "items": [
         {
           "text": "Veckans special: Beef and Mushroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med nattbakad högrev, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
@@ -58,10 +58,10 @@
           "text": "Indisk: Chicken Mango Balti – Indisk Mild currygryta med kyckling & Mango serveras basmatiris serveras med koriander & smörat naanbröd CHILI 2/5"
         },
         {
-          "text": "Världen: Kooperativets lasagne på nötfärs och färska lasangeplattorn serveras med tomatsallad toppad med parmesan och ruccola"
+          "text": "Världen: Kooperativets lasagne på nötfärs och färska lasangeplattorn serveras med tomatsallad toppad med parmesan och ruccola (innehåller svamp)"
         },
         {
-          "text": "Vegetarisk: Kooperativets lasagne på svamp, pumpa, spenat & keso serveras med tomatsallad toppad med parmesan och ruccola",
+          "text": "Vegetarisk: Kooperativets lasagne på svamp,spenat & keso serveras med tomatsallad toppad med parmesan och ruccola",
           "diet": "veg"
         }
       ],
