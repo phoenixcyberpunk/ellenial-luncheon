@@ -37,7 +37,7 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-12-10",
-      "readAt": "2026-12-10T05:20:13.628Z",
+      "readAt": "2026-12-10T09:20:13.185Z",
       "items": [
         {
           "text": "Veckans special: Beef and Mushroom Ramen – Glasnudlar i smakrik sötsyrlig buljong smaksatt med karamelliserad lök, toppas med nattbakad högrev, smörstekt svamp, sticklök, böngroddar och 63graders ägg samt chili & misoolja"
@@ -62,7 +62,7 @@
           "text": "Indisk: Kooperativets klassiska Butter Chicken – indisk gryta med kyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
         },
         {
-          "text": "Världen: Tripple cheese burger, Kolgrillad högrevsburgare toppad med cheddar, mozzarella & pepparjack i briochebröd med fermenterad chilimajonnäs, rödlök & krispigsallad serveras med frasiga country fries"
+          "text": "Världen: Tripple cheese burger, Kolgrillad högrevsburgare toppad med cheddar, Emmentaler & pepparjack i briochebröd med fermenterad chilimajonnäs, rödlök & krispigsallad serveras med frasiga country fries"
         }
       ],
       "note": ""
@@ -405,8 +405,7 @@
           "text": "Thai red curry fish stew · broccoli, peppers, bamboo, coconut rice"
         }
       ],
-      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-10: \"LUNCH PRICE\" heading not found"
+      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
     },
     {
       "id": "aran",
