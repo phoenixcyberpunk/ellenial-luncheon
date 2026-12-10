@@ -9,7 +9,7 @@
       "lon": 11.94633,
       "kind": "daily",
       "menuDate": "2026-12-10",
-      "readAt": "2026-12-10T05:20:13.628Z",
+      "readAt": "2026-12-10T10:20:13.998Z",
       "items": [
         {
           "text": "Fire: Pulled chicken rice bowl – jasminris – sour cream – picklad lök - spicy pico de gallo – krispig kokosmusli - koriander"
@@ -21,7 +21,7 @@
           "text": "Metal: Baked mac n cheese “chili cheese” - inlagd jalapeno – rostad fläsksida – hot honey glaze – pickles"
         },
         {
-          "text": "Earth: Saltbakad rotselleri – krispig grönkål - vinägerkokta linser – ceasardressing – kikos – syrad silverlök",
+          "text": "Earth: Grillad vitkål – krispig grönkål - vinägerkokta linser – ceasardressing – kikos – syrad silverlök (veganskt alternativ tillgängligt)",
           "diet": "veg"
         }
       ],
@@ -65,7 +65,8 @@
           "text": "Världen: Tripple cheese burger, Kolgrillad högrevsburgare toppad med cheddar, Emmentaler & pepparjack i briochebröd med fermenterad chilimajonnäs, rödlök & krispigsallad serveras med frasiga country fries"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-10: no day sections found"
     },
     {
       "id": "bistrot",
@@ -96,7 +97,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-10: week heading not found"
     },
     {
       "id": "cuckoosnest",
@@ -253,7 +255,8 @@
           "diet": "veg"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
+      "problem": "2026-12-10: \"Nästa Veckas Meny\" tab not found"
     },
     {
       "id": "mimolett",
