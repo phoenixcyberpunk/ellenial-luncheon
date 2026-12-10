@@ -405,7 +405,8 @@
           "text": "Thai red curry fish stew · broccoli, peppers, bamboo, coconut rice"
         }
       ],
-      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
+      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
+      "problem": "2026-12-10: \"LUNCH PRICE\" heading not found"
     },
     {
       "id": "aran",
