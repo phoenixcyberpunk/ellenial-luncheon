@@ -29,6 +29,50 @@ const USER_AGENT = 'Mozilla/5.0 (compatible; EllenialLunch/0.1; +https://github.
 const FIXTURES = process.env.LUNCHEON_FIXTURES || '';
 const MASALA = JSON.parse(await readFile(path.join(ROOT, 'data', 'masala-menus.json'), 'utf8'));
 
+// Kooperativet, layout from Dec 2026: "vecka:51", then per day "05" / "Fredag" / "+",
+// categories in plain case ("Kött", "Veckans Special"), each followed by its dish(es).
+// A dish can be a short title on one line and its description on the next.
+const KOOP_CATEGORIES = /^(sallader|veckans special|special|kött|fisk|världen|thai|indiskt?|vegetarisk|veg|vegan)$/i;
+function kooperativetNewLayout(rawLines, today) {
+  const lines = rawLines.map((l) => l.replace(/[\u200b-\u200d\ufeff]/g, '').trim()).filter(Boolean);
+  const wk = lines.find((l) => /^vecka\s*:?\s*\d{1,2}$/i.test(l));
+  if (!wk) throw new Error('no day sections found');
+  const week = Number(wk.match(/\d+/)[0]);
+  const days = [];
+  lines.forEach((l, i) => {
+    const dow = DAYS_SV.indexOf(l.toLowerCase());
+    if (dow >= 1 && dow <= 5 && /^0[1-5]$/.test(lines[i - 1] || '')) days.push({ i, dow });
+  });
+  if (!days.length) throw new Error('no day sections found');
+  const sec = days.find((d) => d.dow === weekday(today));
+  if (!sec) return { menuDate: null, items: [] };
+  const next = days.find((d) => d.i > sec.i);
+  let end = next ? next.i - 1 : lines.length;
+  const stop = lines.findIndex((l, i) => i > sec.i && /^(\((info|event)|sedan \d{4}\b|kontakt$)/i.test(l));
+  if (stop > -1 && stop < end) end = stop;
+
+  const items = [];
+  let category = '';
+  let pending = ''; // a short title waiting for its description
+  const flush = () => { if (pending) { push(pending); pending = ''; } };
+  const push = (text) => {
+    if (!category) return;
+    const diet = VEG_WORDS.test(category) ? 'veg' : undefined;
+    const t = text.replace(/^[”"“]([^”"“]+)[”"“]\s+/, '$1 · ').replace(/[”"“]/g, '');
+    items.push({ text: clean(`${titleCase(category)}: ${t}`), diet });
+  };
+  for (const l of lines.slice(sec.i + 1, end)) {
+    if (l === '+') continue;
+    if (KOOP_CATEGORIES.test(l)) { flush(); category = l; continue; }
+    if (pending) { push(`${pending} · ${l}`); pending = ''; continue; }
+    if (l.split(' ').length <= 4 && !/[–,.]/.test(l)) { pending = l; continue; }
+    push(l);
+  }
+  flush();
+  if (!items.length) throw new Error('day found but no dishes');
+  return { menuDate: dateInWeek(today, week, sec.dow), items };
+}
+
 // ---------- dates (always Stockholm) ----------
 
 const DAYS_SV = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
@@ -165,7 +209,7 @@ const readers = {
       const m = l.match(heading);
       if (m) sections.push({ i, dow: DAYS_SV.indexOf(m[1].toLowerCase()), week: Number(m[2]) });
     });
-    if (!sections.length) throw new Error('no day sections found');
+    if (!sections.length) return kooperativetNewLayout(lines, today);
     const wanted = weekday(today);
     const sec = sections.find((s) => s.dow === wanted);
     if (!sec) return { menuDate: null, items: [] };
@@ -205,7 +249,6 @@ const readers = {
       title = '';
     }
     function pushDish(text) {
-      if (/^SALLADER$/i.test(category)) return; // same salad every day
       const diet = VEG_WORDS.test(category) ? 'veg' : undefined;
       const label = category ? `${titleCase(category)}: ` : '';
       items.push({ text: clean(label + unquote(text)), diet });
