@@ -68,7 +68,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-14: no day sections found"
     },
     {
       "id": "bistrot",
@@ -79,28 +80,24 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-10",
-      "readAt": "2026-12-10T05:20:13.628Z",
+      "menuDate": "2026-12-14",
+      "readAt": "2026-12-14T10:20:14.596Z",
       "items": [
         {
-          "text": "Kalvfärsbiff · Jordärtskockspuré – Pepparsås – Grönkålschis"
+          "text": "Nötfärsbiff med fetaost · Tzatziki – Soltorkad tomat & rucolasallad – Rostad Amandine potatis"
         },
         {
-          "text": "Fish & chips · Remouladsås – Pommes – Dill & gräslök – Citron"
-        },
-        {
-          "text": "Torsdags Dessert!"
+          "text": "Pocherad Kolja · Räkor – Ägg – Pepparrot – Brynt smör – Kokt potatis"
         },
         {
           "text": "Veckans: Pytt Bellman · Senapsgrädde – Stekt ägg – Rödbetor – Persilja"
         },
         {
-          "text": "Palak paneer · Pannoumi – Blomkål – Rostad lök – Pappadum – Raita – Jasminris",
+          "text": "Röd curry · Tofu – Wokade grönsaker – Jasminris – Koriander",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-14: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "cuckoosnest",
