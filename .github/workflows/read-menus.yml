@@ -65,14 +65,27 @@ jobs:
           node scripts/watchdog.mjs "$RUNNER_TEMP/prev-menus.json"
       - name: Save menus if they changed
         if: steps.window.outputs.skip != 'true'
+        # Another run (a push, a manual start) may have saved menus meanwhile. If our
+        # commit can't sit on top of theirs, start over from the newest main and read again.
         run: |
-          if [ -z "$(git status --porcelain -- data/menus.json data/menu-images)" ]; then
-            echo "No changes"
-            exit 0
-          fi
           git config user.name "luncheon-bot"
           git config user.email "luncheon-bot@users.noreply.github.com"
-          git add data/menus.json data/menu-images
-          git commit -m "Menus for $(TZ=Europe/Stockholm date +%F)"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          for try in 1 2 3; do
+            if [ -z "$(git status --porcelain -- data/menus.json data/menu-images)" ]; then
+              echo "No changes"
+              exit 0
+            fi
+            git add data/menus.json data/menu-images
+            git commit -q -m "Menus for $(TZ=Europe/Stockholm date +%F)"
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Another run saved first (try $try). Reading again on the newest main."
+            git rebase --abort 2>/dev/null || true
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            node scripts/read-menus.mjs
+            sleep $((try * 5))
+          done
+          echo "Could not save menus after 3 tries"
+          exit 1
