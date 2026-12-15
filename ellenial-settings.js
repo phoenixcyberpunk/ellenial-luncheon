@@ -17,7 +17,8 @@
  *      lang: { label: 'Language', labels: { auto: 'Auto', sv: 'Svenska', en: 'English' },
  *              hint: 'Auto follows your phone.', get: fn -> 'auto'|'sv'|'en', set: fn(v) },   // or null
  *      theme: { label: 'Theme', labels: { auto: 'Auto', light: 'Light', dark: 'Dark' }, hint: 'Auto follows your phone.' },
- *      extra: { label: 'This room', items: [{ label, onclick }] }   // optional, the app's own things
+ *      extra: { label: 'This room', items: [{ label, onclick }] },  // optional, the app's own things
+ *      about: ['A short note about how the app works.']               // optional, plain lines before 'saved'
  *    }) }
  *    Language options always show in their own language: "Svenska", "English".
  * 4. Test: opens, closes with Done, ✕, Esc or a tap outside; focus goes back to ☰; a pick shows at once.
@@ -110,6 +111,11 @@
         ex.appendChild(b)
       })
       d.appendChild(ex)
+    }
+    if (cfg.about && cfg.about.length) {
+      var ab = el('div', 'es-about')
+      cfg.about.forEach(function (line) { ab.appendChild(el('p', 'es-hint', line)) })
+      d.appendChild(ab)
     }
     if (cfg.saved) d.appendChild(el('p', 'es-saved', cfg.saved))
     var ok = el('button', 'es-ok', cfg.done || 'Done'); ok.type = 'button'

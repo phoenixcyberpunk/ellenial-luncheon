@@ -56,6 +56,7 @@
   text-decoration: underline; text-underline-offset: 3px;
 }
 .es-extra { display: flex; flex-direction: column; }
+.es-about { display: flex; flex-direction: column; gap: 6px; border-top: 1px solid var(--line); padding-top: 14px; }
 .es-extra__label { margin: 0 0 4px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--muted, var(--ink-muted)); }
 .es-row {
   min-height: 48px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: transparent;

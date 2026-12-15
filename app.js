@@ -1243,6 +1243,7 @@
     slot.replaceWith(window.EllenialSettings.button({ label: 'Settings', onclick: function () {
       window.EllenialSettings.open({
         title: 'Settings', done: 'Done', close: 'Close', saved: 'Saved on this phone only.', lang: null,
+        about: ['Menus come from each restaurant\u2019s site, so check theirs before you walk over.'],
         theme: { label: 'Theme', hint: 'Auto follows your phone.', labels: { auto: 'Auto', light: 'Light', dark: 'Dark' } }
       });
     } }));
