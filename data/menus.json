@@ -8,8 +8,8 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T05:20:13.596Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
           "text": "Water: Ragu på matvete, inkokt fänkål och curry - bakad fisk - bittra blad med skaldjursvinegrette och syrad lök Wheat berry ragu with boilt-in fennel and curry – baked fish – bitter leafes with shellfish vinegrette and pickled onion"
@@ -69,7 +69,7 @@
         }
       ],
       "note": "",
-      "problem": "2026-12-14: no day sections found"
+      "problem": "2026-12-15: no day sections found"
     },
     {
       "id": "bistrot",
@@ -80,14 +80,14 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T10:20:14.596Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
-          "text": "Nötfärsbiff med fetaost · Tzatziki – Soltorkad tomat & rucolasallad – Rostad Amandine potatis"
+          "text": "Stekt fläsk · Raggmunk – Lingon eller Kokt potatis – Löksås"
         },
         {
-          "text": "Pocherad Kolja · Räkor – Ägg – Pepparrot – Brynt smör – Kokt potatis"
+          "text": "Pocherad fångst · Spetskål – Brynt smör – Rostade hasselnötter – Krasse – Potatispuré"
         },
         {
           "text": "Veckans: Pytt Bellman · Senapsgrädde – Stekt ägg – Rödbetor – Persilja"
@@ -108,11 +108,11 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T05:20:13.596Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
-          "text": "Kycklingschnitzel serveras med paprikarostad klyftpotatis, bellaverde broccoli och saffransaioli"
+          "text": "lax serveras med potatispuré, grönkål- & äppelsallad och apelsinsås"
         },
         {
           "text": "Griljerad halloumi serveras med rostade rotfrukter, grönkålskrisp och saffranskräm",
@@ -141,20 +141,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-10",
-      "readAt": "2026-12-10T05:20:13.628Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
-          "text": "Fisk: Skaldjuröverbakad torskfile med vitvinssås och kokt broccolil, serveras med potatismos."
+          "text": "Fisk: Prästostbakad koljafile med hummersås och rostade rotfrukter, serveras med krossad potatis med brynt ponzusmör."
         },
         {
-          "text": "Kött: Boeuf bourguignon fransk köttgryta med rödvin, bacon och syltlök, serveras med potatismos."
+          "text": "Kött: Viltskavsgryta med skogschampinjoner, kantareller och lingon, serveras med potatismos."
         },
         {
-          "text": "Asiatisk: Risnudlar med biff, chili, koriander, pickles, sallad, rostad lök, jordnötter och nuoc mam."
+          "text": "Bao buns: Bao buns med sidfläsk, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo."
         },
         {
-          "text": "Vegetarisk: Risnudlar med vegetariska vårrullar, chili, koriander, pickles, sallad, rostad lök, jordnötter och nuoc mam.",
+          "text": "Vegetarisk: Bao buns med tofu, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo.",
           "diet": "veg"
         },
         {
@@ -168,8 +168,7 @@
           "text": "Phở: Vietnamesisk nudelsoppa med biff, koriander, gräslök, lök, böngroddar, chili, thai basilika, serveras med lime, hoisinsås och srirachasås."
         }
       ],
-      "note": "",
-      "problem": "2026-12-14: page read, but no menu for today"
+      "note": ""
     },
     {
       "id": "missf",
@@ -241,17 +240,17 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T05:20:13.596Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
-          "text": "Tandoori Tikka Boti · kycklingfilé marinerad i lime, yoghurt och tandoori masala, i tandoorisås"
+          "text": "Chicken Shahi Korma · krämig kycklingfilégryta med malda pistage- och cashewnötter"
         },
         {
-          "text": "Lamb Punjabi Curry · lamm i sås av lök, tomat, paprika, ingefära, koriander och grön chili"
+          "text": "Lamb Chana Boti · lamm med kikärtor, tomat, färsk koriander, mynta och lime"
         },
         {
-          "text": "Baingan Mirch Masala · aubergine, paprika, tomat, kryddor och koriander",
+          "text": "Dal Zucchini · lätt kryddad linsgryta med zucchini, vitlök och ingefära",
           "diet": "vegan"
         }
       ],
@@ -393,18 +392,18 @@
       "price": "124 kr",
       "includes": "salad buffet, coffee and soft ice cream",
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T05:20:13.596Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T05:20:14.247Z",
       "items": [
         {
-          "text": "Oumph beouf bourguignon · Creamy mashed potaoes, Crispy parsnip",
+          "text": "Green pea steak · fried bulgur, olive chickpea mash, creamy lime sauce",
           "diet": "veg"
         },
         {
-          "text": "Pan-fried chicken · Tarragon sauce, Quinoa rice, Roasted beetroot"
+          "text": "Lemongrass beef stew · Egg noodles, Roasted sesame seeds"
         },
         {
-          "text": "Bouillabaisse fish soup · Saffron boiled potatoes, Aioli, Fennel salad"
+          "text": "Baked Salmon · Mushroom risotto, Salsa verde"
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
