@@ -1206,12 +1206,12 @@
     if (state.filters.nopork) {
       note.appendChild(document.createTextNode('Hiding dishes that look like pork ('));
       note.appendChild(emojiNode('🐷', 'pig'));
-      note.appendChild(document.createTextNode('). '));
+      note.appendChild(document.createTextNode('), '));
     } else {
       note.appendChild(emojiNode('🐷', 'pig'));
-      note.appendChild(document.createTextNode(' = looks like pork. '));
+      note.appendChild(document.createTextNode(' = looks like pork, '));
     }
-    note.appendChild(document.createTextNode('A guess from the dish name, so it may miss some. Ask the restaurant to be sure.'));
+    note.appendChild(document.createTextNode('guessed from the dish name. Ask to be sure.'));
     note.hidden = false;
   }
 

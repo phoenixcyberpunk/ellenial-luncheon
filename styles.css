@@ -751,7 +751,7 @@ h1 {
 .here-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--soft); color: var(--ink); font-size: 13px; line-height: 1.4; max-width: 760px; }
 
 /* Row 2 (Ellen, 15 Dec 2026). Phone: ☰ with the filter chips beside it, the day's summary on its own line below.
-   Computer: ☰, the summary beside it, the chips at the far right. The pork note always sits below, on the left. */
+   Computer: ☰, the summary beside it, the chips at the far right. The pork note sits below: left on phones, right under the chips on computers. */
 .es-row2.lunch-row2 { align-items: flex-start; flex-wrap: wrap; row-gap: 10px; }
 .lunch-row2 > .es-menu { flex: none; order: 1; }
 .lunch-row2 > .filters { order: 2; flex: 1; min-width: 0; min-height: 44px; align-items: center; }
@@ -760,4 +760,6 @@ h1 {
   .es-row2.lunch-row2 { align-items: center; flex-wrap: nowrap; }
   .lunch-row2 > .sub { order: 2; flex: 1 1 auto; max-width: none; }
   .lunch-row2 > .filters { order: 3; flex: 0 0 auto; flex-wrap: nowrap; justify-content: flex-end; }
+  /* The pork note is the chips' legend, so on computers it sits under them, on the right (Ellen, 15 Dec 2026). */
+  #pork-note { text-align: right; }
 }
