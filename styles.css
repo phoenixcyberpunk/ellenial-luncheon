@@ -750,8 +750,7 @@ h1 {
 /* What Near me is doing, in plain words: on, finding you, too far, or no location */
 .here-note { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--soft); color: var(--ink); font-size: 13px; line-height: 1.4; max-width: 760px; }
 
-/* Row 2 holds ☰ and, beside it, the day's summary, filters and their notes (Ellen, 15 Dec 2026). */
+/* Row 2: ☰ with the filter chips beside it; the summary and the notes sit just below (Ellen, 15 Dec 2026). */
 .es-row2.lunch-row2 { align-items: flex-start; }
 .lunch-row2 > .es-menu { flex: none; }
-.lunch-tools { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.lunch-tools > .sub { margin: 0; min-height: 44px; display: flex; align-items: center; }
+.lunch-row2 > .filters { flex: 1; min-width: 0; min-height: 44px; align-items: center; }
