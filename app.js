@@ -1235,15 +1235,17 @@
       });
   }
 
-  // Auto / Light / Dark, the shared Ellenial switch (ellenial-theme.js), saved on this phone only.
+  // The shared Ellenial ☰ (ellenial-settings.js, 8–15 Dec 2026): Settings with the theme. Lunch is English
+  // only for now, so there's no language row yet.
   function mountThemeSwitch() {
-    var slot = document.getElementById('prefs');
-    if (!slot) return;
-    if (!window.EllenialTheme) { slot.hidden = true; return; }
-    slot.appendChild(window.EllenialTheme.control({
-      label: 'Theme', autoHint: 'Follows your phone', separator: ' · ',
-      labels: { auto: 'Auto', light: 'Light', dark: 'Dark' }
-    }));
+    var slot = document.getElementById('menu-slot');
+    if (!slot || !window.EllenialSettings) return;
+    slot.replaceWith(window.EllenialSettings.button({ label: 'Settings', onclick: function () {
+      window.EllenialSettings.open({
+        title: 'Settings', done: 'Done', close: 'Close', saved: 'Saved on this phone only.', lang: null,
+        theme: { label: 'Theme', hint: 'Auto follows your phone.', labels: { auto: 'Auto', light: 'Light', dark: 'Dark' } }
+      });
+    } }));
   }
 
   // "Near me" (decided 11 Nov 2026): one tap, the browser asks first, walking times and order
