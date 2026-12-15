@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TITLE_PREFIX = 'Lunch alert: ';
+// Not an alert: the AI fallback stepped in. Opened once, closes itself when the normal reader works again.
+const AUTO_PREFIX = 'Lunch read automatically: ';
 const LATE_FROM = '11:00';
 // Mentioning the owner makes GitHub email her even if she doesn't watch the repo
 // (mentions count as "participating"; a new issue alone only reaches watchers).
@@ -67,6 +69,9 @@ export function assess(prevData, nowData, now) {
     } else if (!hasToday && weekday <= 5 && time >= LATE_FROM) {
       const why = err ? `the last read failed (${err})` : 'their page loads, but the reader finds no menu for today';
       out.push({ id: place.id, name: place.name, url: place.url, state: 'alert', reason: `No menu for today at ${time}: ${why}. They may be late or closed, or their site has changed.` });
+    } else if (fresh && place.readBy === 'ai') {
+      const why = String(place.autoRead || '').replace(/^\d{4}-\d{2}-\d{2}: /, '');
+      out.push({ id: place.id, name: place.name, url: place.url, state: 'auto', reason: why });
     } else if (fresh) {
       out.push({ id: place.id, name: place.name, url: place.url, state: 'ok' });
     }
@@ -114,11 +119,35 @@ async function main() {
   const verdicts = assess(prev, cur, now);
 
   const open = dry ? [] : await gh('/issues?state=open&per_page=100');
-  const openByTitle = Object.fromEntries(open.filter((i) => !i.pull_request && i.title.startsWith(TITLE_PREFIX)).map((i) => [i.title, i]));
+  const openByTitle = Object.fromEntries(open.filter((i) => !i.pull_request && (i.title.startsWith(TITLE_PREFIX) || i.title.startsWith(AUTO_PREFIX))).map((i) => [i.title, i]));
 
+  const close = async (issue, why) => {
+    if (dry) { console.log(`[dry] close "${issue.title}"`); return; }
+    await gh(`/issues/${issue.number}/comments`, { method: 'POST', body: JSON.stringify({ body: why }) });
+    await gh(`/issues/${issue.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
+    console.log(`Closed #${issue.number}: ${issue.title}`);
+  };
   for (const v of verdicts) {
     const title = `${TITLE_PREFIX}${v.name}`;
     const existing = openByTitle[title];
+    const autoTitle = `${AUTO_PREFIX}${v.name}`;
+    const autoIssue = openByTitle[autoTitle];
+    if (v.state === 'auto') {
+      if (existing) await close(existing, `${v.name} has today's menu again (${now.date} ${now.time}), read by the AI fallback. Closing; a separate note says so.`);
+      if (!autoIssue) {
+        const body = `Nothing to do. ${v.name}'s normal reader failed (${v.reason}), so today's menu was read by the AI fallback instead. Every dish on the card was checked word for word against their page, and the card says "read automatically".
+
+Their site: ${v.url}
+Run: ${runLink()}
+
+If this stays open for days, their site has changed for good and the reader can be updated in a later Claude session. It closes itself when the normal reader works again.${CC}`;
+        if (dry) { console.log(`[dry] open "${autoTitle}"`); continue; }
+        const issue = await gh('/issues', { method: 'POST', body: JSON.stringify({ title: autoTitle, body }) });
+        console.log(`Opened #${issue.number}: ${autoTitle}`);
+      }
+      continue;
+    }
+    if (v.state === 'ok' && autoIssue) await close(autoIssue, `The normal reader works again: ${v.name} has today's menu (${now.date} ${now.time}). Closing.`);
     if (v.state === 'alert') {
       const body = `${v.reason}\n\nTheir site: ${v.url}\nChecked ${now.date} at ${now.time} (Stockholm). Run: ${runLink()}\n\nThe card keeps showing the last menu the reader had, with its date. This issue closes itself when the place reads fine again.${CC}`;
       if (dry) { console.log(`[dry] ${existing ? 'comment on' : 'open'} "${title}": ${v.reason}`); continue; }
@@ -132,13 +161,10 @@ async function main() {
         console.log(`Already reported today: ${title}`);
       }
     } else if (existing) {
-      if (dry) { console.log(`[dry] close "${title}"`); continue; }
-      await gh(`/issues/${existing.number}/comments`, { method: 'POST', body: JSON.stringify({ body: `Reading works again: ${v.name} has today's menu (${now.date} ${now.time}). Closing.` }) });
-      await gh(`/issues/${existing.number}`, { method: 'PATCH', body: JSON.stringify({ state: 'closed' }) });
-      console.log(`Closed #${existing.number}: ${title}`);
+      await close(existing, `Reading works again: ${v.name} has today's menu (${now.date} ${now.time}). Closing.`);
     }
   }
-  console.log(`Watchdog: ${verdicts.filter((v) => v.state === 'alert').length} alert(s), ${verdicts.filter((v) => v.state === 'ok').length} fine.`);
+  console.log(`Watchdog: ${verdicts.filter((v) => v.state === 'alert').length} alert(s), ${verdicts.filter((v) => v.state === 'ok').length} fine, ${verdicts.filter((v) => v.state === 'auto').length} read automatically.`);
 }
 
 // Only one comment per issue per day, so a broken site gives one email a day, not one per run.
