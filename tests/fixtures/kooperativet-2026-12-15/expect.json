@@ -1,0 +1,5 @@
+[
+  { "today": "2026-12-14", "place": "kooperativet", "count": 9, "has": ["Köttbulle måndag", "Lemon grass quorn"], "hasNot": ["Since 2002", "(INFO)"], "veg": 1 },
+  { "today": "2026-12-15", "place": "kooperativet", "count": 9, "has": ["Schnitzel", "Palak samosa"], "hasNot": ["Since 2002"], "veg": 1 },
+  { "today": "2026-12-18", "place": "kooperativet", "count": 9, "has": ["Fredags Grillen", "falafeltallrik"], "veg": 1 }
+]

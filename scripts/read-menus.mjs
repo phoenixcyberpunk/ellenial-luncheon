@@ -24,10 +24,55 @@ import { fileURLToPath } from 'node:url';
 import { withRetries, readAgainIfOdd, describePage } from './retry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const OUT = path.join(ROOT, 'data', 'menus.json');
+const OUT = process.env.LUNCHEON_OUT || path.join(ROOT, 'data', 'menus.json');
 const USER_AGENT = 'Mozilla/5.0 (compatible; EllenialLunch/0.1; +https://github.com/phoenixcyberpunk/ellenial-luncheon)';
 const FIXTURES = process.env.LUNCHEON_FIXTURES || '';
 const MASALA = JSON.parse(await readFile(path.join(ROOT, 'data', 'masala-menus.json'), 'utf8'));
+
+// Kooperativet, Webflow layout from Dec 2026: one block per day (data-order="1".."5", Monday..Friday),
+// inside it dish groups (<h3 class="dish-cat">, then one <p> per dish). Read by structure,
+// not by words, so a change of language or wording ("vecka:51" → "Week:51", "Fredag" → "Friday")
+// doesn't break it. Only the week number is read from text, in Swedish or English.
+function kooperativetBlocks(html, today) {
+  const starts = [...html.matchAll(/<div[^>]*\bdata-order="([1-7])"[^>]*class="day"[^>]*>|<div[^>]*class="day"[^>]*\bdata-order="([1-7])"[^>]*>/g)];
+  if (!starts.length) return null;
+  const text = htmlToLines(html).join('\n');
+  const wk = text.match(/(?:^|\n)\s*(?:vecka|week|v\.?)\s*:?\s*(\d{1,2})\s*(?:\n|$)/i);
+  if (!wk) throw Object.assign(new Error('week number not found'), { unexpectedPage: true, pageText: html });
+  const week = Number(wk[1]);
+  const want = weekday(today);
+  const idx = starts.findIndex((m) => Number(m[1] || m[2]) === want);
+  if (idx < 0) return { menuDate: null, items: [] };
+  const block = html.slice(starts[idx].index, idx + 1 < starts.length ? starts[idx + 1].index : undefined);
+  const items = [];
+  for (const g of block.matchAll(/<div[^>]*class="dish-group"[^>]*>([\s\S]*?)(?=<div[^>]*class="dish-group"|$)/g)) {
+    const field = (g[0].match(/data-field="([^"]*)"/) || [])[1] || '';
+    const catHtml = (g[1].match(/<h\d[^>]*class="dish-cat"[^>]*>([\s\S]*?)<\/h\d>/) || [])[1];
+    if (!catHtml) continue;
+    const category = clean(decodeEntities(catHtml.replace(/<[^>]+>/g, ' ')));
+    const diet = VEG_WORDS.test(category) || VEG_WORDS.test(field) ? 'veg' : undefined;
+    // the dishes are the paragraphs inside the group's rich-text box, which holds nothing else
+    const rt = (g[1].match(/<div[^>]*class="dish-rt[^"]*"[^>]*>([\s\S]*?)<\/div>/) || [])[1] || '';
+    const paras = [...rt.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
+      .map((m) => clean(decodeEntities(m[1].replace(/<[^>]+>/g, ' ')).replace(/[​-‍﻿]/g, '')))
+      .filter(Boolean);
+    const dishes = [];
+    let pending = '';
+    for (const t of paras) {
+      if (/^(chili|stark|spicy)\b[\s:]*\d\s*\/\s*\d$/i.test(t) && dishes.length) { dishes[dishes.length - 1] += ` · ${t}`; continue; }
+      if (pending) { dishes.push(`${pending} · ${t}`); pending = ''; continue; }
+      if (t.split(' ').length <= 4 && !/[–,.!]/.test(t)) { pending = t; continue; }
+      dishes.push(t);
+    }
+    if (pending) dishes.push(pending);
+    for (const d of dishes) {
+      const t = d.replace(/^[”"“]([^”"“]+)[”"“]\s+/, '$1 · ').replace(/[”"“]/g, '');
+      items.push({ text: clean(`${titleCase(category)}: ${t}`), diet });
+    }
+  }
+  if (!items.length) throw Object.assign(new Error('day found but no dishes'), { unexpectedPage: true, pageText: html });
+  return { menuDate: dateInWeek(today, week, want), items };
+}
 
 // Kooperativet, layout from Dec 2026: "vecka:51", then per day "05" / "Fredag" / "+",
 // categories in plain case ("Kött", "Veckans Special"), each followed by its dish(es).
@@ -35,12 +80,12 @@ const MASALA = JSON.parse(await readFile(path.join(ROOT, 'data', 'masala-menus.j
 const KOOP_CATEGORIES = /^(sallader|veckans special|special|kött|fisk|världen|thai|indiskt?|vegetarisk|veg|vegan)$/i;
 function kooperativetNewLayout(rawLines, today) {
   const lines = rawLines.map((l) => l.replace(/[\u200b-\u200d\ufeff]/g, '').trim()).filter(Boolean);
-  const wk = lines.find((l) => /^vecka\s*:?\s*\d{1,2}$/i.test(l));
+  const wk = lines.find((l) => /^(vecka|week)\s*:?\s*\d{1,2}$/i.test(l));
   if (!wk) throw new Error('no day sections found');
   const week = Number(wk.match(/\d+/)[0]);
   const days = [];
   lines.forEach((l, i) => {
-    const dow = DAYS_SV.indexOf(l.toLowerCase());
+    const dow = Math.max(DAYS_SV.indexOf(l.toLowerCase()), DAYS_EN.indexOf(l.toLowerCase()));
     if (dow >= 1 && dow <= 5 && /^0[1-5]$/.test(lines[i - 1] || '')) days.push({ i, dow });
   });
   if (!days.length) throw new Error('no day sections found');
@@ -48,7 +93,7 @@ function kooperativetNewLayout(rawLines, today) {
   if (!sec) return { menuDate: null, items: [] };
   const next = days.find((d) => d.i > sec.i);
   let end = next ? next.i - 1 : lines.length;
-  const stop = lines.findIndex((l, i) => i > sec.i && /^(\((info|event)|sedan \d{4}\b|kontakt$)/i.test(l));
+  const stop = lines.findIndex((l, i) => i > sec.i && /^(\((info|event)|(sedan|since) \d{4}\b|kontakt$)/i.test(l));
   if (stop > -1 && stop < end) end = stop;
 
   const items = [];
@@ -75,6 +120,7 @@ function kooperativetNewLayout(rawLines, today) {
 
 // ---------- dates (always Stockholm) ----------
 
+const DAYS_EN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const DAYS_SV = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
 
 function stockholmToday() {
@@ -209,7 +255,7 @@ const readers = {
       const m = l.match(heading);
       if (m) sections.push({ i, dow: DAYS_SV.indexOf(m[1].toLowerCase()), week: Number(m[2]) });
     });
-    if (!sections.length) return kooperativetNewLayout(lines, today);
+    if (!sections.length) return kooperativetBlocks(html, today) || kooperativetNewLayout(lines, today);
     const wanted = weekday(today);
     const sec = sections.find((s) => s.dow === wanted);
     if (!sec) return { menuDate: null, items: [] };
