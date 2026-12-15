@@ -1,0 +1,56 @@
+[
+ {
+  "today": "2026-12-15",
+  "place": "kooperativet",
+  "count": 9,
+  "has": [
+   "sardeller samt krutonger"
+  ],
+  "veg": 1
+ },
+ {
+  "today": "2026-12-15",
+  "place": "bistrot",
+  "count": 4,
+  "has": [
+   "Löksås"
+  ],
+  "veg": 1
+ },
+ {
+  "today": "2026-12-15",
+  "place": "cuckoosnest",
+  "count": 2,
+  "has": [
+   "grönkål- & äppelsallad"
+  ],
+  "veg": 1
+ },
+ {
+  "today": "2026-12-15",
+  "place": "districtone",
+  "count": 7,
+  "has": [
+   "serveras med krossad"
+  ],
+  "veg": 2
+ },
+ {
+  "today": "2026-12-15",
+  "place": "masala",
+  "count": 3,
+  "has": [
+   "krämig kycklingfilégryta med"
+  ],
+  "veg": 1
+ },
+ {
+  "today": "2026-12-15",
+  "place": "pier11",
+  "count": 3,
+  "has": [
+   "creamy lime sauce"
+  ],
+  "veg": 1
+ }
+]

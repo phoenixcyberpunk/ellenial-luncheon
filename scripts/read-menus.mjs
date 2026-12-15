@@ -77,7 +77,7 @@ function kooperativetBlocks(html, today) {
 // Kooperativet, layout from Dec 2026: "vecka:51", then per day "05" / "Fredag" / "+",
 // categories in plain case ("Kött", "Veckans Special"), each followed by its dish(es).
 // A dish can be a short title on one line and its description on the next.
-const KOOP_CATEGORIES = /^(sallader|veckans special|special|kött|fisk|världen|thai|indiskt?|vegetarisk|veg|vegan)$/i;
+const KOOP_CATEGORIES = /^(sallader|salads?|veckans special|special of the week|weekly special|special|kött|meat|fisk|fish|världen|world|thai|indiskt?|indian|vegetarisk|vegetarian|veg|vegan)$/i;
 function kooperativetNewLayout(rawLines, today) {
   const lines = rawLines.map((l) => l.replace(/[\u200b-\u200d\ufeff]/g, '').trim()).filter(Boolean);
   const wk = lines.find((l) => /^(vecka|week)\s*:?\s*\d{1,2}$/i.test(l));
@@ -85,7 +85,7 @@ function kooperativetNewLayout(rawLines, today) {
   const week = Number(wk.match(/\d+/)[0]);
   const days = [];
   lines.forEach((l, i) => {
-    const dow = Math.max(DAYS_SV.indexOf(l.toLowerCase()), DAYS_EN.indexOf(l.toLowerCase()));
+    const dow = dayOf(l);
     if (dow >= 1 && dow <= 5 && /^0[1-5]$/.test(lines[i - 1] || '')) days.push({ i, dow });
   });
   if (!days.length) throw new Error('no day sections found');
@@ -122,6 +122,16 @@ function kooperativetNewLayout(rawLines, today) {
 
 const DAYS_EN = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const DAYS_SV = ['söndag', 'måndag', 'tisdag', 'onsdag', 'torsdag', 'fredag', 'lördag'];
+
+// Restaurants switch between Swedish and English without warning (Kooperativet, 15 Dec 2026),
+// so every reader understands both. dayOf("Tisdag") === dayOf("Tuesday") === 2; 0 = Sunday, -1 = not a day.
+function dayOf(word) {
+  const w = String(word || '').toLowerCase().replace(/[:.]$/, '').trim();
+  const sv = DAYS_SV.indexOf(w);
+  return sv > -1 ? sv : DAYS_EN.indexOf(w);
+}
+// "Vecka 51", "vecka:51", "Week 51", "Week:51", "v.51", "Meny vecka 51", "Menu week 51"
+const WEEK_HEADING = /^(?:meny|menu|lunch)?\s*(?:vecka|week|v\.?)\s*:?\s*(\d{1,2})\b/i;
 
 function stockholmToday() {
   if (process.env.LUNCHEON_TODAY) return process.env.LUNCHEON_TODAY;
@@ -209,7 +219,7 @@ function parseCsv(text) {
   return rows;
 }
 
-const VEG_WORDS = /^veg|vegetar|vegan/i;
+const VEG_WORDS = /^veg|vegetar|vegan|växtbas|plant.?based/i;
 
 // ---------- readers: one per site ----------
 // Each returns { menuDate, items: [{ text, diet? }] } or throws.
@@ -249,11 +259,11 @@ const readers = {
   // Kooperativet: sections "Lunch Torsdag v44", category in capitals, then the dish.
   kooperativet(html, today) {
     const lines = htmlToLines(html);
-    const heading = /^lunch\s+(måndag|tisdag|onsdag|torsdag|fredag)\s+v\.?\s*(\d{1,2})/i;
+    const heading = /^lunch\s+(måndag|tisdag|onsdag|torsdag|fredag|monday|tuesday|wednesday|thursday|friday)\s+(?:v\.?|week)\s*(\d{1,2})/i;
     const sections = [];
     lines.forEach((l, i) => {
       const m = l.match(heading);
-      if (m) sections.push({ i, dow: DAYS_SV.indexOf(m[1].toLowerCase()), week: Number(m[2]) });
+      if (m) sections.push({ i, dow: dayOf(m[1]), week: Number(m[2]) });
     });
     if (!sections.length) return kooperativetBlocks(html, today) || kooperativetNewLayout(lines, today);
     const wanted = weekday(today);
@@ -261,7 +271,7 @@ const readers = {
     if (!sec) return { menuDate: null, items: [] };
     const next = sections.find((s) => s.i > sec.i);
     let end = next ? next.i : lines.length;
-    const stop = lines.findIndex((l, i) => i > sec.i && /^(kontakt|vi är kooperativet)$/i.test(l));
+    const stop = lines.findIndex((l, i) => i > sec.i && /^(kontakt|contact|vi är kooperativet|we are kooperativet)$/i.test(l));
     if (stop > -1 && stop < end) end = stop;
 
     // Lines are: a category in capitals ("KÖTT", "VÄRLDEN (Burgaren går att få med haloumi)"),
@@ -305,12 +315,12 @@ const readers = {
   // Bistrot: "Meny vecka 44", weekly dishes, then "Måndag" … "Fredag" with title + description pairs.
   bistrot(html, today) {
     const lines = htmlToLines(html);
-    const start = lines.findIndex((l) => /^meny vecka\s*\d+/i.test(l));
+    const start = lines.findIndex((l) => WEEK_HEADING.test(l) && /^(meny|menu)/i.test(l));
     if (start < 0) throw new Error('week heading not found');
-    const week = Number(lines[start].match(/\d+/)[0]);
+    const week = Number(lines[start].match(WEEK_HEADING)[1]);
     const dayIdx = {};
     lines.forEach((l, i) => {
-      const k = DAYS_SV.indexOf(l.toLowerCase());
+      const k = dayOf(l);
       if (i > start && k >= 1 && k <= 5 && !(k in dayIdx)) dayIdx[k] = i;
     });
     const wanted = weekday(today);
@@ -318,7 +328,7 @@ const readers = {
     if (dow == null) return { menuDate: null, items: [] };
     const firstDay = Math.min(...Object.values(dayIdx));
     const nextDays = Object.values(dayIdx).filter((i) => i > dayIdx[dow]);
-    const stopAt = lines.findIndex((l, i) => i > dayIdx[dow] && /^(adress|x)$/i.test(l));
+    const stopAt = lines.findIndex((l, i) => i > dayIdx[dow] && /^(adress|address|x)$/i.test(l));
     const end = Math.min(...nextDays, stopAt > -1 ? stopAt : lines.length);
 
     const items = [];
@@ -328,10 +338,10 @@ const readers = {
     const weekly = lines.slice(start + 1, firstDay);
     for (let i = 0; i < weekly.length; i++) {
       const l = weekly[i];
-      const vm = l.match(/^vegetarisk:?\s*([a-zåäö\-–]+)?\s*:?\s*(.*)$/i);
-      if (/^veckans:/i.test(l)) {
+      const vm = l.match(/^(?:vegetarisk|vegetarian):?\s*([a-zåäö\-–]+)?\s*:?\s*(.*)$/i);
+      if (/^(veckans|this week|weekly):/i.test(l)) {
         const desc = weekly[i + 1] && /–/.test(weekly[i + 1]) ? ` · ${weekly[i + 1]}` : '';
-        items.push({ text: clean(l.replace(/^veckans:\s*/i, 'Veckans: ') + desc) });
+        items.push({ text: clean(l.replace(/^[^:]+:\s*/, 'Veckans: ') + desc) });
       } else if (vm && appliesToday(vm[1], wanted)) {
         let dish = clean(vm[2] || '');
         let desc = '';
@@ -349,15 +359,15 @@ const readers = {
   // "Hela veckan" rows apply every day. The Caesar salad is the same every day, so skipped.
   districtone(csv, today) {
     const rows = parseCsv(csv).map((r) => r.map((c) => clean(String(c || ''))));
-    const weekRow = rows.find((r) => /^vecka\s*\d+/i.test(r[0] || ''));
+    const weekRow = rows.find((r) => WEEK_HEADING.test(r[0] || ''));
     if (!weekRow) throw new Error('week row not found in the menu sheet');
-    const week = Number(weekRow[0].match(/\d+/)[0]);
+    const week = Number(weekRow[0].match(WEEK_HEADING)[1]);
     const wanted = weekday(today);
     const items = [];
     for (const [day, category, dish] of rows) {
       const d = (day || '').toLowerCase();
-      if (!dish || (d !== DAYS_SV[wanted] && d !== 'hela veckan')) continue;
-      if (/^sallad$/i.test(category)) continue;
+      if (!dish || (dayOf(d) !== wanted && !/^(hela veckan|all week|whole week|every day|alla dagar)$/.test(d))) continue;
+      if (/^(sallad|salad)$/i.test(category)) continue;
       items.push({ text: category ? `${category}: ${dish}` : dish, diet: VEG_WORDS.test(category) ? 'veg' : undefined });
     }
     if (!items.length) return { menuDate: null, items: [] };
@@ -369,7 +379,7 @@ const readers = {
   // "Veckans Meny" tab shows this week's images, whose file names carry the menu
   // number (lunch-menu4-…, LM2-…). We read that number and pick the day's dishes.
   masala(html, today) {
-    const tabs = html.search(/Nästa Veckas Meny/i);
+    const tabs = html.search(/(Nästa Veckas Meny|Next Week'?s Menu|Veckans Meny|This Week'?s Menu)/i);
     if (tabs < 0) throw new Error('"Nästa Veckas Meny" tab not found');
     const numbers = [...html.slice(tabs).matchAll(/uploads\/[^"'\s)]*?(?:lunch-menu|LM)(\d)\b[^"'\s)]*\.svg/gi)].map((m) => m[1]);
     if (!numbers.length) throw new Error('no menu images found after the tabs');
@@ -390,11 +400,11 @@ const readers = {
   // vegetarian when its allergen line names no meat or fish.
   pier11(html, today) {
     const lines = htmlToLines(html);
-    const start = lines.findIndex((l) => /^lunch price/i.test(l));
+    const start = lines.findIndex((l) => /^(lunch price|lunchpris)/i.test(l));
     if (start < 0) throw new Error('"LUNCH PRICE" heading not found');
-    const idag = lines.findIndex((l, i) => i > start && /^idag$/i.test(l));
+    const idag = lines.findIndex((l, i) => i > start && /^(idag|today)$/i.test(l));
     if (idag < 0) return { menuDate: null, items: [] };
-    if (DAYS_SV.indexOf((lines[idag - 1] || '').toLowerCase()) !== weekday(today)) return { menuDate: null, items: [] };
+    if (dayOf(lines[idag - 1]) !== weekday(today)) return { menuDate: null, items: [] };
     const ALLERGENS = /^(gluten|lactose|laktos|eggs?|ägg|fish|fisk|soya|soja|nuts|nötter|sesame|sesam|peanuts|jordnötter|pork|fläsk|poultry|fågel|beef|nöt|mustard|senap|crustaceans|skaldjur|celery|selleri|lamb|lamm|molluscs|blötdjur|sulphites|lupin)(\s*•\s*[\wåäö]+)*$/i;
     const ANIMAL = /pork|fläsk|poultry|fågel|beef|\bnöt\b|fish|fisk|crustaceans|skaldjur|lamb|lamm|molluscs|blötdjur/i;
     const items = [];
@@ -405,7 +415,7 @@ const readers = {
       buf = [];
     };
     for (const l of lines.slice(idag + 1)) {
-      if (DAYS_SV.includes(l.toLowerCase()) || /^(klimato|lunch w\.?\s*\d+|download pdf)/i.test(l)) break;
+      if (dayOf(l) > -1 || /^(klimato|climate|lunch (w|v)\.?\s*\d+|download pdf|ladda ner pdf)/i.test(l)) break;
       if (ALLERGENS.test(l)) flush(l);
       else buf.push(l);
     }
@@ -417,17 +427,19 @@ const readers = {
   // Cuckoo's Nest: "Vecka 44", then day names each followed by the dish, then "Veckans vegetariska".
   cuckoo(html, today) {
     const lines = htmlToLines(html);
-    const start = lines.findIndex((l) => /^vecka\s*\d+/i.test(l));
+    // Swedish first, then the same week in English; read whichever comes first, so it works
+    // with either language alone too.
+    const start = lines.findIndex((l) => WEEK_HEADING.test(l));
     if (start < 0) throw new Error('week heading not found');
-    const week = Number(lines[start].match(/\d+/)[0]);
-    const englishAt = lines.findIndex((l, i) => i > start && /^week\s*\d+/i.test(l));
+    const week = Number(lines[start].match(WEEK_HEADING)[1]);
+    const englishAt = lines.findIndex((l, i) => i > start && WEEK_HEADING.test(l));
     const block = lines.slice(start + 1, englishAt > -1 ? englishAt : lines.length);
     const wanted = weekday(today);
     const items = [];
     for (let i = 0; i < block.length; i++) {
-      const k = DAYS_SV.indexOf(block[i].toLowerCase());
+      const k = dayOf(block[i]);
       if (k === wanted && block[i + 1]) items.push({ text: clean(block[i + 1]) });
-      if (/^veckans vegetariska$/i.test(block[i]) && block[i + 1]) items.push({ text: clean(block[i + 1]), diet: 'veg' });
+      if (/^(veckans vegetariska|vegetarian of the week|weekly vegetarian|this week'?s vegetarian)$/i.test(block[i]) && block[i + 1]) items.push({ text: clean(block[i + 1]), diet: 'veg' });
     }
     if (!items.length) return { menuDate: null, items: [] };
     return { menuDate: dateInWeek(today, week, wanted), items };
@@ -436,7 +448,7 @@ const readers = {
 
 function appliesToday(range, dow) {
   if (!range) return true;
-  const abbr = { mån: 1, tis: 2, ons: 3, tor: 4, tors: 4, fre: 5 };
+  const abbr = { mån: 1, tis: 2, ons: 3, tor: 4, tors: 4, fre: 5, mon: 1, tue: 2, tues: 2, wed: 3, thu: 4, thur: 4, thurs: 4, fri: 5 };
   const parts = range.toLowerCase().split(/[-–]/).map((p) => abbr[p.trim()]).filter(Boolean);
   if (!parts.length) return true;
   const from = parts[0], to = parts[parts.length - 1];
