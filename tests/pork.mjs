@@ -27,6 +27,15 @@ const pork = [
   'Porchetta med salsa verde',
   'Pasta med salsiccia',
   'Karré med rotfruktsgratäng',
+  // English menus (Pier 11 writes in English; Kooperativet switched its labels on 15 Dec 2026)
+  'Slow-cooked pork belly with apple',
+  'Crispy pork chop with mash',
+  'Grilled chop with pepper sauce',
+  'Ham and cheese toastie',
+  'Roast suckling pig',
+  'Pea soup with lardons',
+  'Glazed gammon, root vegetables',
+  'Pasta with bacon and peas',
 ];
 const notPork = [
   'Köttbullar med gräddsås och lingon',   // blandfärs: left to the reader (Ellen, 4 Nov)
@@ -48,6 +57,15 @@ const notPork = [
   'Nötrevben med BBQ-sås',
   'Caesarsallad utan bacon',
   'Speckkl', // not a word, no match on 'speck' inside it
+  'Lamb chops with rosemary',
+  'Turkey bacon club sandwich',
+  'Plant-based pulled pork wrap',
+  'Caesar salad without bacon',
+  'Beef loin with béarnaise',
+  'Hamburger with fries',
+  'Chicken ham baguette',
+  'Meatballs with cream sauce',          // like köttbullar: left to the reader
+  'Graham crackers',
 ];
 
 let fail = 0;

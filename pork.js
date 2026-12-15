@@ -21,17 +21,18 @@
     /salami|chorizo|salsiccia|n'?duja/,
     /carbonara/,
     /pulled pork|\bpork\b|\bham\b|\bjamón|\bjamon\b|serrano/,
+    /\bpig(s|let)?\b|suckling pig|\bhog\b|gammon|lardons?\b|pork ?belly|crackling|rillettes/,  // English menus
     /carnitas|al pastor|tonkatsu|tonkotsu|chashu|char siu|lechón|chicharr/
   ];
 
   // A cut that's usually pork in Sweden but also comes from other animals:
   // only marked when no other animal is named right in front of it.
-  var USUALLY_PORK = [/karré/, /kotlett/, /revben(?!sspjäll)/];
-  var OTHER_ANIMAL = /(lamm|kalv|nöt|hjort|vilt|ren|älg|kalkon|kyckling)\s*$/;
+  var USUALLY_PORK = [/karré/, /kotlett/, /revben(?!sspjäll)/, /\bchops?\b/, /\bloin\b/];
+  var OTHER_ANIMAL = /(lamm|kalv|nöt|hjort|vilt|ren|älg|kalkon|kyckling|lamb|veal|beef|venison|deer|turkey|chicken|tuna|cod|salmon)\s*$/;
 
   // Not pork even though a pork word appears: plant-based copies, other animals' bacon/ham,
   // and "without bacon".
-  var NOT_PORK = /(vego|vegan(sk[at]?)?|vegetarisk[at]?|veggie|växtbaserad|soja|oumph|kalkon|kyckling|nöt|lax|anka)[\s-]*(bacon|skink|salami|chorizo|pulled pork)|utan (fläsk|bacon|skinka)/;
+  var NOT_PORK = /(vego|vegan(sk[at]?)?|vegetarisk[at]?|vegetarian|veggie|växtbaserad|plant[\s-]?based|soja|soy|tofu|oumph|kalkon|kyckling|nöt|lax|anka|turkey|chicken|beef|duck|salmon|mushroom|jackfruit)[\s-]*(bacon|skink|ham\b|salami|chorizo|pulled pork|lardons?)|(utan|without|no) (fläsk|bacon|skinka|pork|ham\b)/;
 
   function norm(text) {
     return String(text || '').toLowerCase().replace(/\s+/g, ' ');

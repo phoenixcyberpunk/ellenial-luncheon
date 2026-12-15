@@ -87,7 +87,7 @@
     return p.items.every(dishIsPork);
   }
 
-  var VEG_LEAD = /^(vegan(sk[at]?)?|vegetari(sk[at]?|an|ska)|veggie|veg)\b[\s:·–-]*/i;
+  var VEG_LEAD = /^(vegan(sk[at]?)?|vegetari(sk[at]?|an|ska)|veggie|veg|plant[\s-]?based|växtbaserad[et]?)\b[\s:·–-]*/i;
 
   function hasVeg(p) {
     if (p.kind === 'fixed') return !!p.veg;
