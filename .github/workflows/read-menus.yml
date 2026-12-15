@@ -54,6 +54,9 @@ jobs:
       - name: Read menus
         if: steps.window.outputs.skip != 'true'
         run: node scripts/read-menus.mjs
+        env:
+          # AI fallback for a page the normal reader can't read (scripts/ai-read.mjs). Without the secret it's off.
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
       - name: Watchdog (email via a GitHub issue when a site seems to have changed)
         if: steps.window.outputs.skip != 'true'
         continue-on-error: true   # alerts must never stop menus from being saved
@@ -67,6 +70,8 @@ jobs:
         if: steps.window.outputs.skip != 'true'
         # Another run (a push, a manual start) may have saved menus meanwhile. If our
         # commit can't sit on top of theirs, start over from the newest main and read again.
+        env:
+          AI_GATEWAY_API_KEY: ${{ secrets.AI_GATEWAY_API_KEY }}
         run: |
           git config user.name "luncheon-bot"
           git config user.email "luncheon-bot@users.noreply.github.com"

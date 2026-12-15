@@ -26,6 +26,10 @@ t('Masala case: today\'s menu kept, one HTTP 500 at 17:43 -> wait', states([plac
 t('today\'s menu kept, one landmark miss after 11:00 -> wait', states([place({})], [place({ problem: `${D}: page read, but no menu for today` })], mon('11:37')), []);
 t('today\'s menu kept, HTTP 500 twice -> alert', states([place({ problem: `${D}: HTTP 500` })], [place({ problem: `${D}: HTTP 500` })], mon('17:43')), ['alert']);
 t('alert text never says "No menu" when today\'s menu is there', assess({ places: [place({ problem: `${D}: HTTP 500` })] }, { places: [place({ problem: `${D}: HTTP 500` })] }, mon('17:43'))[0].reason.startsWith('No menu'), false);
+t('AI fallback read today\'s menu -> auto, not alert', states([place({ problem: `${D}: no day sections found` })], [place({ readBy: 'ai', autoRead: `${D}: no day sections found` })], mon('08:20')), ['auto']);
+t('AI read reason passed on', assess({ places: [] }, { places: [place({ readBy: 'ai', autoRead: `${D}: no day sections found` })] }, mon('08:20'))[0].reason, 'no day sections found');
+t('normal reader back -> ok', states([place({ readBy: 'ai' })], [place({})], mon('09:20')), ['ok']);
+t('AI menu from yesterday, reader failing twice -> alert', states([place({ menuDate: '2026-11-20', readBy: 'ai', problem: `${D}: HTTP 404` })], [place({ menuDate: '2026-11-20', readBy: 'ai', problem: `${D}: HTTP 404` })], mon('08:20')), ['alert']);
 t('stockholm time', stockholmNow(new Date('2026-11-23T10:07:00Z')), { date: D, time: '11:07', weekday: 1 });
 
 console.log(failed ? `${failed} failed` : 'All passed');

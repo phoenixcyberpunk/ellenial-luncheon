@@ -21,12 +21,15 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { aiRead } from './ai-read.mjs';
 import { withRetries, readAgainIfOdd, describePage } from './retry.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.LUNCHEON_OUT || path.join(ROOT, 'data', 'menus.json');
 const USER_AGENT = 'Mozilla/5.0 (compatible; EllenialLunch/0.1; +https://github.com/phoenixcyberpunk/ellenial-luncheon)';
 const FIXTURES = process.env.LUNCHEON_FIXTURES || '';
+// AI fallback (scripts/ai-read.mjs): only with a key, never in tests (LUNCHEON_NO_AI=1).
+const AI_ON = !!process.env.AI_GATEWAY_API_KEY && !process.env.LUNCHEON_NO_AI;
 const MASALA = JSON.parse(await readFile(path.join(ROOT, 'data', 'masala-menus.json'), 'utf8'));
 
 // Kooperativet, Webflow layout from Dec 2026: one block per day (data-order="1".."5", Monday..Friday),
@@ -570,10 +573,27 @@ async function main() {
       places.push({ ...base, kind: 'fixed', veg: !!cfg.veg, note: cfg.note || '' });
       continue;
     }
+    let lastHtml = '';
+    // When the reader fails on a page that loaded, ask the AI fallback. Returns true when it
+    // found today's menu (and added the place), false otherwise.
+    const tryAi = async (html, reason) => {
+      if (!AI_ON || !html) return false;
+      try {
+        const { items: aiItems } = await aiRead({ name: cfg.name, pageText: htmlToLines(html).join('\n'), today });
+        const same = prev && prev.menuDate === today && JSON.stringify(prev.items) === JSON.stringify(aiItems);
+        places.push({ ...base, kind: 'daily', menuDate: today, readAt: same ? prev.readAt : now, items: aiItems, note: cfg.note || '', readBy: 'ai', autoRead: `${today}: ${reason}`.slice(0, 200) });
+        console.log(`${cfg.id}: AI fallback read ${aiItems.length} dishes for ${today} (reader: ${reason})`);
+        return true;
+      } catch (e) {
+        console.warn(`${cfg.id}: AI fallback found nothing (${e.message})`);
+        return false;
+      }
+    };
     try {
       // Fetch and read together, so a page that comes back without its menu gets one more try.
       const { menuDate, items, note: readNote } = await readAgainIfOdd(async () => {
         const html = await getPage(cfg);
+        lastHtml = html;
         try {
           return readers[cfg.reader](html, today);
         } catch (err) {
@@ -590,6 +610,9 @@ async function main() {
       // so it can't block today's real menu (it did on Monday 23 Nov).
       const prevDate = prev && prev.menuDate && prev.menuDate <= today ? prev.menuDate : '';
       if (!cleanItems.length || !menuDate || menuDate > today || menuDate < prevDate || daysBetween(menuDate, today) > 7) {
+        // Already read by the AI earlier today: keep that rather than asking again each run.
+        if (prev && prev.readBy === 'ai' && prev.menuDate === today) { places.push({ ...prev, ...base }); console.log(`${cfg.id}: keeping today's AI-read menu`); continue; }
+        if (await tryAi(lastHtml, 'page read, but no menu for today')) continue;
         const keep = recent(prev);
         places.push(keep ? { ...prev, ...base, note: prev.note || cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
         console.log(`${cfg.id}: nothing new for ${today}; ${keep ? `keeping the menu from ${prev.menuDate}` : 'no recent menu to keep'}`);
@@ -607,6 +630,8 @@ async function main() {
       });
       console.log(`${cfg.id}: ${cleanItems.length} dishes for ${menuDate || 'no date'}${same ? ' (unchanged)' : ''}`);
     } catch (err) {
+      if (err.unexpectedPage && prev && prev.readBy === 'ai' && prev.menuDate === today) { places.push({ ...prev, ...base }); console.log(`${cfg.id}: reader still fails (${err.message}); keeping today's AI-read menu`); continue; }
+      if (err.unexpectedPage && await tryAi(err.pageText, err.message)) continue;
       failures++;
       const keep = recent(prev);
       console.warn(`${cfg.id}: could not read (${err.message}); ${keep ? 'keeping the last menu we had' : 'no recent menu to keep'}`);

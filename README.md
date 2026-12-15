@@ -18,6 +18,10 @@ Free, no ads, no tracking, no accounts. An [Ellenial](https://ellenial.app) tool
 - **Menu pictures:** for places that only publish their menu as a picture, `menuImage` in `places.json` points at it. The reader saves a copy in **`data/menu-images/`** (JPEG, PNG or WebP, at most 3 MB, only rewritten when it changes) and the card shows a small preview that opens full size, with the date their server says it last changed and a link to the original.
 - **`index.html`**, **`app.js`** and **`styles.css`** are the page. It reads `data/menus.json` and shows every place's menu for today.
 
+### When a restaurant changes its page
+
+Readers go by each page's structure and dates and understand both Swedish and English, so new wording or a switch of language doesn't break them (`node tests/readers.mjs` reads saved copies of every page in `tests/fixtures/`, in both languages). If a reader still fails on a page that loaded, **`scripts/ai-read.mjs`** asks a small AI model (Claude Haiku via Vercel AI Gateway, secret `AI_GATEWAY_API_KEY`) for today's dishes. Its answer is only used when every dish appears word for word on the page and the page itself proves the date (this week's number, today's date or "Idag"); otherwise the card keeps the last menu with its date, as before. Such a card says "read automatically", and a GitHub issue "Lunch read automatically: <place>" (no action needed) stays open until the normal reader works again. It costs well under 1 öre per read and only runs when a reader fails. Tests: `node tests/ai-read.mjs`.
+
 ### Being honest about freshness
 
 Every menu carries a label, so an old menu never looks like today's:

@@ -983,7 +983,7 @@
       foldDishes(node, ul, p);
       if (p.note) note.textContent = p.note;
       if (p.state === 'fresh') {
-        fresh.textContent = 'Updated ' + stockholmTime(new Date(p.readAt));
+        fresh.textContent = 'Updated ' + stockholmTime(new Date(p.readAt)) + (p.readBy === 'ai' ? ' · read automatically' : '');
       } else {
         fresh.classList.add('is-stale');
         // "From Thursday" this week, "From last Friday" if it's from an earlier week
@@ -995,7 +995,7 @@
           var todayIdx = weekdayIndex(now) || 7;
           from = (daysAgo >= todayIdx ? 'last ' : '') + weekdayName(menuDay);
         }
-        fresh.textContent = 'From ' + from + ' · may have changed';
+        fresh.textContent = 'From ' + from + ' · may have changed' + (p.readBy === 'ai' ? ' · read automatically' : '');
       }
     }
     addMenuPicture(node, p);
