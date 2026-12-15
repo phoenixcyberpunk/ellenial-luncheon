@@ -36,8 +36,8 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-14",
-      "readAt": "2026-12-14T08:20:15.334Z",
+      "menuDate": "2026-12-15",
+      "readAt": "2026-12-15T08:45:02.485Z",
       "items": [
         {
           "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
@@ -49,27 +49,26 @@
           "text": "Veckans special: Mexican Bowl · Vegetarisk bowl med friterad falafel, sötpotatis och marinerat quinoa som serveras med marinerade svarta bönor, rostad majs, avokadoröra, lime & koriander"
         },
         {
-          "text": "Kött: Kooperativets klassiska Köttbulle måndag serveras med potatispuré, gräddsås, rårörda lingon & pressgurka"
+          "text": "Kött: Kooperativets Schnitzel på gårdsgris toppad vispat bryntsmör smaksatt med pepparkaka & riven ädelost serveras med mandelpotatis samt fikonvinägersky med fikon & örter"
         },
         {
-          "text": "Fisk: Stekt panerad torskfilé serveras med dillkokt potatis, ljummen gubbröra samt citron och örter"
+          "text": "Fisk: Ugnsbakad lax serveras med en krämig skaldjursrisotto, saffransaioli, rostade solrosfrön och ruccolasallad"
         },
         {
-          "text": "Världen: Klassisk Svenne Carbonara – Spagetti i Krämig carbonarasås med äggula toppad med massa bacon & parmesan samt ruccola"
+          "text": "Världen: Kooperativets Philly Cheese Sub - Mjuk luftig baguette fylld med högrevsfärs, rostad paprika & brynt lök serveras med varm ostsås smaksatt med jalapeños samt frasiga pommes"
         },
         {
-          "text": "Thai: Lemon grass chicken – Wokad gårdskyckling med grönsaker i gulcurry med kokosmjölk smaksatt med citrongräs serveras med jasminris & koriander 2/5 chili"
+          "text": "Thai: Pad Kra Pao Holy basil Wokad gårdskyckling i ostronsås med chili, vitlök & Thai basilika, serveras med bakat 65 graders ägg, jasminris & koriander · CHILI 3/5"
         },
         {
-          "text": "Indiskt: Murgh Masala indisk gryta med gårdskyckling serveras med basmatiris, mangochutney, smörat Naan och koriander"
+          "text": "Indiskt: Palak murgi – Klassisk indisk curry på kyckling med ingefära & koriander samt serveras med basmatiris och garlic Naan"
         },
         {
-          "text": "Vegetarisk: Lemon grass quorn– Wokad quorn med grönsaker i gulcurry med kokosmjölk smaksatt med citrongräs serveras med jasminris & koriander 2/5 chili",
+          "text": "Vegetarisk: Palak samosa – Klassisk indiskcurrygryta med ingefära serveras med friterat potatisknyte toppat med koriander samt serveras med basmatiris och garlic Naan",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-15: no day sections found"
+      "note": ""
     },
     {
       "id": "bistrot",
@@ -97,7 +96,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-15: week heading not found"
     },
     {
       "id": "cuckoosnest",
@@ -254,7 +254,8 @@
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
+      "problem": "2026-12-15: \"Nästa Veckas Meny\" tab not found"
     },
     {
       "id": "mimolett",
