@@ -8,20 +8,23 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "Water: Ragu på matvete, inkokt fänkål och curry - bakad fisk - bittra blad med skaldjursvinegrette och syrad lök Wheat berry ragu with boilt-in fennel and curry – baked fish – bitter leafes with shellfish vinegrette and pickled onion"
+          "text": "Fire: Jasminris - glacerad koreanbbq kycklinglår - hoisinmajo - salladskål -chili - sesam - jordnöt (veg option) Jasmine rice – glazed korean bbq chicken thigh – hoisin mayo – napa cabbage – chili – sesame – peanuts (veg option)"
         },
         {
-          "text": "Fire: Butter chicken - kycklinglår - cashew – koriander - gurksallad - myntayoghurt & basmatiris Butter chicken – chicken thigh – cashew – coriander – cucumber salad – mint yoghurt & basmati rice"
+          "text": "Water: Gräddig fisksoppa - bakad sej - rostad rotselleri - rouille - rostad morot – kokt potatis & dillolja Creamy fish soup – baked saithe – roasted celeriac – rouille – roasted carrots – boiled potatoes & dill oil"
         },
         {
-          "text": "Metal: Grillad gyroskryddad fläskkarré - tzatsiki - fetaost - rostad kulpotatis - tomat & rödlök Grilled gyros-spiced pork collar – tzatsiki – feta cheese – roasted potatoes – tomato & red onion"
+          "text": "Metal: Onsdagsschnitzeln - Fläskschnitzel - ansjovissmör - kapris – citron – stekt potatis - ärtor"
         },
         {
-          "text": "Earth: Veggie burrito – kryddstekt Millow – rice and beans – kryddig chilimajonnäs - grillad majssalsa - koriander Veggie burrito – spiced fried Millow – rice and beans – spicy chili mayonnaise – grilled corn salsa - coriander",
+          "text": "Wednesday schnitzel – Pork schnitzel – anchovy butter – capers – lemon – fried potatoes - peas"
+        },
+        {
+          "text": "Earth: Quiche på purjolök, broccoli och västerbottensost - confiterad vitlökscréme - broccolicrudité - pickles Quiche with leeks, broccoli and västerbotten cheese – confited garlic créme - broccoli crudité - pickles",
           "diet": "veg"
         }
       ],
@@ -36,8 +39,8 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T08:45:02.485Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
           "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
@@ -49,22 +52,22 @@
           "text": "Veckans special: Mexican Bowl · Vegetarisk bowl med friterad falafel, sötpotatis och marinerat quinoa som serveras med marinerade svarta bönor, rostad majs, avokadoröra, lime & koriander"
         },
         {
-          "text": "Kött: Kooperativets Schnitzel på gårdsgris toppad vispat bryntsmör smaksatt med pepparkaka & riven ädelost serveras med mandelpotatis samt fikonvinägersky med fikon & örter"
+          "text": "Kött: Viltpannbiff med potatispuré, svampgräddsås, rårörda lingon & saltgurka och rostad grönkål"
         },
         {
-          "text": "Fisk: Ugnsbakad lax serveras med en krämig skaldjursrisotto, saffransaioli, rostade solrosfrön och ruccolasallad"
+          "text": "Fisk: Stekt panerad sejfile serveras med potatispuré, brynt smör, kapris&rödbetor samt citron och örtsallad"
         },
         {
-          "text": "Världen: Kooperativets Philly Cheese Sub - Mjuk luftig baguette fylld med högrevsfärs, rostad paprika & brynt lök serveras med varm ostsås smaksatt med jalapeños samt frasiga pommes"
+          "text": "Världen: Marstrands stolthet, Afrikana Kolgrillad gårdskyckling, krämig currysås, friterade bananchips, mandariner, jordnötter samt mango chutney"
         },
         {
-          "text": "Thai: Pad Kra Pao Holy basil Wokad gårdskyckling i ostronsås med chili, vitlök & Thai basilika, serveras med bakat 65 graders ägg, jasminris & koriander · CHILI 3/5"
+          "text": "Thai: Chicken Mongolian BBQ – wokade äggnudlar med grönsaker i soyaglace toppad med grillad kyckling rostade sesamfrön & koriander"
         },
         {
-          "text": "Indiskt: Palak murgi – Klassisk indisk curry på kyckling med ingefära & koriander samt serveras med basmatiris och garlic Naan"
+          "text": "Indiskt: Indien dirty fries – friterad gårdskyckling på frasiga pommes smaksatta med tandoori och mango chutney, kachumbersallad samt majonnäs smaksatt med grönchili samt koriander"
         },
         {
-          "text": "Vegetarisk: Palak samosa – Klassisk indiskcurrygryta med ingefära serveras med friterat potatisknyte toppat med koriander samt serveras med basmatiris och garlic Naan",
+          "text": "Vegetarisk: Marstrands vegetariska stolthet, Afrikana Grillad quorn, krämig currysås, friterade bananchips, mandariner, jordnötter samt mango chutney",
           "diet": "veg"
         }
       ],
@@ -79,20 +82,20 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "Stekt fläsk · Raggmunk – Lingon eller Kokt potatis – Löksås"
+          "text": "Schnitzel · Cafe de paris smör – Bakad cocktailtomat – Rödvinssås – Rostad Amandine potatis"
         },
         {
-          "text": "Pocherad fångst · Spetskål – Brynt smör – Rostade hasselnötter – Krasse – Potatispuré"
+          "text": "Pocherad fångst · Skaldjurssås – Jordärtskockspuré – Bakad purjolök – Rädisor & Krasse"
         },
         {
           "text": "Veckans: Pytt Bellman · Senapsgrädde – Stekt ägg – Rödbetor – Persilja"
         },
         {
-          "text": "Röd curry · Tofu – Wokade grönsaker – Jasminris – Koriander",
+          "text": "Bönchili · Guacamole – Nachos – Jasminris – Koriander",
           "diet": "veg"
         }
       ],
@@ -107,11 +110,11 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "lax serveras med potatispuré, grönkål- & äppelsallad och apelsinsås"
+          "text": "Senapsglaserad kycklingfilé serveras med ris, sojabönor, tranbär och saffranssås"
         },
         {
           "text": "Griljerad halloumi serveras med rostade rotfrukter, grönkålskrisp och saffranskräm",
@@ -140,20 +143,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "Fisk: Prästostbakad koljafile med hummersås och rostade rotfrukter, serveras med krossad potatis med brynt ponzusmör."
+          "text": "Fisk: Husets Fish and chips med tartarsås, serveras med rödlök, riven grana padano och ärtskott."
         },
         {
-          "text": "Kött: Viltskavsgryta med skogschampinjoner, kantareller och lingon, serveras med potatismos."
+          "text": "Kött: Texas chili gryta på högrev, serveras med ris, gräddfil, tortillabröd och ruccolasallad."
         },
         {
-          "text": "Bao buns: Bao buns med sidfläsk, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo."
+          "text": "Asiatisk: (Pad Thai) Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
         },
         {
-          "text": "Vegetarisk: Bao buns med tofu, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo.",
+          "text": "Vegetarisk: Vegetarisk dumplings med röd curry i kokosmjölk med grönsaker och limeblad serveras med jasminris.",
           "diet": "veg"
         },
         {
@@ -239,17 +242,17 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "Chicken Shahi Korma · krämig kycklingfilégryta med malda pistage- och cashewnötter"
+          "text": "Chicken Chettinad · sydindisk kycklinggryta i pepprig kryddblandning med kokos"
         },
         {
-          "text": "Lamb Chana Boti · lamm med kikärtor, tomat, färsk koriander, mynta och lime"
+          "text": "Keema Matter · kryddstark gryta med lammfärs och gröna ärtor"
         },
         {
-          "text": "Dal Zucchini · lätt kryddad linsgryta med zucchini, vitlök och ingefära",
+          "text": "Pancharatan Dal · linsgryta på fem sorters linser med spiskummin, vitlök och koriander",
           "diet": "vegan"
         }
       ],
@@ -391,18 +394,18 @@
       "price": "124 kr",
       "includes": "salad buffet, coffee and soft ice cream",
       "kind": "daily",
-      "menuDate": "2026-12-15",
-      "readAt": "2026-12-15T05:20:14.247Z",
+      "menuDate": "2026-12-16",
+      "readAt": "2026-12-16T00:59:04.024Z",
       "items": [
         {
-          "text": "Green pea steak · fried bulgur, olive chickpea mash, creamy lime sauce",
+          "text": "Pasta Arrabiata · Tagliatelle, Burrata cheese, Roasted seeds, Arugula",
           "diet": "veg"
         },
         {
-          "text": "Lemongrass beef stew · Egg noodles, Roasted sesame seeds"
+          "text": "Chicken Kiev · Mashed potatoes, Broccoli crudité, Mushroom sauce"
         },
         {
-          "text": "Baked Salmon · Mushroom risotto, Salsa verde"
+          "text": "Baked cod · Baked cauliflower & leek, Roe sauce, Crushed garden peas"
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
