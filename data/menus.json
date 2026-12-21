@@ -8,20 +8,15 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-18",
-      "readAt": "2026-12-18T11:04:37.291Z",
+      "menuDate": "2026-12-21",
+      "readAt": "2026-12-21T05:20:22.681Z",
       "items": [
         {
-          "text": "Fire: Jasminris - glacerad koreanbbq kycklinglår - hoisinmajo - salladskål -chili - sesam - jordnöt (veg option) Jasmine rice – glazed korean bbq chicken thigh – hoisin mayo – napa cabbage – chili – sesame – peanuts (veg option)"
+          "text": "Metal: Grillad kycklinglår - rostad potatis – chimichurri - pepparmajonnäs"
         },
         {
-          "text": "Water: Gräddig fisksoppa - bakad sej - rostad rotselleri - rouille - rostad morot – kokt potatis & dillolja Creamy fish soup – baked saithe – roasted celeriac – rouille – roasted carrots – boiled potatoes & dill oil"
-        },
-        {
-          "text": "Metal: \"Steak Frites\" grillad ryggbiff - pepparsås - pommes - bakad tomat"
-        },
-        {
-          "text": "\"Steak Frites\" grilled sirloin - pepper sauce - pommes - baked tomato"
+          "text": "Earth: Pokebowl – marinerad tonfisk - chilimajonnäs - rainbow greens – limevinägrett - jordnöt (veg option: tofu)",
+          "diet": "veg"
         }
       ],
       "note": "Earth is the vegetarian station."
@@ -67,7 +62,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-21: page read, but no menu for today"
     },
     {
       "id": "bistrot",
@@ -99,7 +95,7 @@
         }
       ],
       "note": "",
-      "problem": "2026-12-18: week heading not found"
+      "problem": "2026-12-21: week heading not found"
     },
     {
       "id": "cuckoosnest",
@@ -121,7 +117,8 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-21: week heading not found"
     },
     {
       "id": "oishii",
@@ -170,7 +167,8 @@
           "text": "Phở: Vietnamesisk nudelsoppa med biff, koriander, gräslök, lök, böngroddar, chili, thai basilika, serveras med lime, hoisinsås och srirachasås."
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-21: page read, but no menu for today"
     },
     {
       "id": "missf",
@@ -257,7 +255,7 @@
         }
       ],
       "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-18: \"Nästa Veckas Meny\" tab not found"
+      "problem": "2026-12-21: \"Nästa Veckas Meny\" tab not found"
     },
     {
       "id": "mimolett",
@@ -409,7 +407,8 @@
           "text": "Parmesan breaded haddock · Mashed potatoes, skagenröra"
         }
       ],
-      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English."
+      "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
+      "problem": "2026-12-21: \"LUNCH PRICE\" heading not found"
     },
     {
       "id": "aran",
