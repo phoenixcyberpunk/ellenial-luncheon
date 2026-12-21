@@ -1,5 +1,9 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
+  "day": {
+    "date": "2026-12-21",
+    "kind": "stretch"
+  },
   "places": [
     {
       "id": "uni3",
@@ -63,7 +67,11 @@
         }
       ],
       "note": "",
-      "problem": "2026-12-21: page read, but no menu for today"
+      "problem": "2026-12-21: page read, but no menu for today",
+      "holiday": {
+        "date": "2026-12-21",
+        "kind": "stretch"
+      }
     },
     {
       "id": "bistrot",
@@ -95,7 +103,11 @@
         }
       ],
       "note": "",
-      "problem": "2026-12-21: week heading not found"
+      "problem": "2026-12-21: page read, but no menu for today",
+      "holiday": {
+        "date": "2026-12-21",
+        "kind": "stretch"
+      }
     },
     {
       "id": "cuckoosnest",
@@ -106,19 +118,15 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-18",
-      "readAt": "2026-12-18T11:04:37.291Z",
-      "items": [
-        {
-          "text": "lammfärsbiffar serveras med rostad potatis, brysselkål, lingonsylt och timjansås"
-        },
-        {
-          "text": "Griljerad halloumi serveras med rostade rotfrukter, grönkålskrisp och saffranskräm",
-          "diet": "veg"
-        }
-      ],
+      "menuDate": "2026-12-21",
+      "readAt": "2026-12-21T09:16:35.403Z",
+      "items": [],
       "note": "",
-      "problem": "2026-12-21: week heading not found"
+      "closed": {
+        "note": "Julledigt vi ses igen I Januari (11 januari)",
+        "since": "2026-12-21",
+        "until": "2027-01-11"
+      }
     },
     {
       "id": "oishii",
@@ -253,8 +261,7 @@
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-21: \"Nästa Veckas Meny\" tab not found"
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
@@ -407,7 +414,11 @@
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-21: \"LUNCH PRICE\" heading not found"
+      "problem": "2026-12-21: \"LUNCH PRICE\" heading not found",
+      "holiday": {
+        "date": "2026-12-21",
+        "kind": "stretch"
+      }
     },
     {
       "id": "aran",
