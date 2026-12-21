@@ -22,6 +22,15 @@ Free, no ads, no tracking, no accounts. An [Ellenial](https://ellenial.app) tool
 
 Readers go by each page's structure and dates and understand both Swedish and English, so new wording or a switch of language doesn't break them (`node tests/readers.mjs` reads saved copies of every page in `tests/fixtures/`, in both languages). If a reader still fails on a page that loaded, **`scripts/ai-read.mjs`** asks a small AI model (Claude Haiku via Vercel AI Gateway, secret `AI_GATEWAY_API_KEY`) for today's dishes. Its answer is only used when every dish appears word for word on the page and the page itself proves the date (this week's number, today's date or "Idag"); otherwise the card keeps the last menu with its date, as before. Such a card says "read automatically", and a GitHub issue "Lunch read automatically: <place>" (no action needed) stays open until the normal reader works again. It costs well under 1 öre per read and only runs when a reader fails. Tests: `node tests/ai-read.mjs`.
 
+### Closed days and holidays
+
+A closed restaurant isn't a broken reader. **`scripts/closures.mjs`** knows two things:
+
+- **Their page says so.** Lines like "STÄNGT - GOD JUL", "Julledigt vi ses igen I Januari (11 januari)" or "Christmas closed" (Swedish and English) are never shown as dishes. When today's menu is such a notice, the card says "Closed today", quotes their words and, if they gave one, the day they're back. Weekly dishes and the price row are left out, since there's nothing to buy.
+- **The calendar.** Swedish red days, the eves most places take off (julafton, nyårsafton, midsommarafton) and the Christmas stretch (Monday of Christmas week to Trettondagen) are calculated, nothing to keep up by hand. A place with no menu on such a day says "Probably closed for the holidays" instead of showing last week's food, and on red days the fixed-menu cards say "Red day. Probably closed today."
+
+The watchdog sends no alert for either, and closes an open alert with a comment. It alerts again if a page still says closed after the date they gave (or for more than three weeks), and normal checks resume on the first ordinary weekday, so a real redesign can't hide for long. Tests: `node tests/closures.mjs`, and the `holiday-*` folders in `tests/fixtures/`.
+
 ### Being honest about freshness
 
 Every menu carries a label, so an old menu never looks like today's:
@@ -31,6 +40,8 @@ Every menu carries a label, so an old menu never looks like today's:
 | Updated 09:02 | Today's menu, read this morning |
 | From Wednesday · may have changed | The site still shows an earlier day's menu, or couldn't be read today |
 | No menu found today | Nothing readable; the restaurant's own page may have it |
+| Closed today · Back Monday 11 January | Their page says they're closed (quoted on the card) |
+| Probably closed for the holidays | No menu and no notice, on a red day or in the Christmas stretch |
 | Lavender card | A fixed menu that's the same every day (also says so in words) |
 
 ### Weekends and new weeks

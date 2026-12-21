@@ -23,6 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { aiRead } from './ai-read.mjs';
 import { withRetries, readAgainIfOdd, describePage } from './retry.mjs';
+import { holidayOn, findHolidayNotice, splitNotices, isClosedNotice, reopenDate } from './closures.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.LUNCHEON_OUT || path.join(ROOT, 'data', 'menus.json');
@@ -433,7 +434,14 @@ const readers = {
     // Swedish first, then the same week in English; read whichever comes first, so it works
     // with either language alone too.
     const start = lines.findIndex((l) => WEEK_HEADING.test(l));
-    if (start < 0) throw new Error('week heading not found');
+    if (start < 0) {
+      // Closed weeks (Christmas 2026): "Vecka --" and a notice where the week number goes,
+      // "Julledigt vi ses igen I Januari (11 januari)". Every day then says "--".
+      const blank = lines.findIndex((l) => /^(vecka|week)\b\s*[-–—]*\s*$/i.test(l));
+      const notice = blank > -1 && lines.slice(blank + 1, blank + 3).find((l) => isClosedNotice(l));
+      if (notice) return { closed: { note: notice, until: reopenDate(notice, today) }, items: [] };
+      throw new Error('week heading not found');
+    }
     const week = Number(lines[start].match(WEEK_HEADING)[1]);
     const englishAt = lines.findIndex((l, i) => i > start && WEEK_HEADING.test(l));
     const block = lines.slice(start + 1, englishAt > -1 ? englishAt : lines.length);
@@ -557,6 +565,9 @@ async function main() {
   let failures = 0;
 
   // A last menu worth keeping: has dishes, is from today or the past week, not from the future.
+  // What the calendar says about today (red day, eve, Christmas stretch), for the watchdog and the cards
+  const holiday = holidayOn(today);
+  const markHoliday = (p) => { delete p.holiday; if (holiday) p.holiday = { date: today, ...holiday }; return p; };
   const recent = (p) => !!(p && p.items && p.items.length && p.menuDate && p.menuDate <= today && daysBetween(p.menuDate, today) <= 7);
   const places = [];
   for (const cfg of config.places) {
@@ -591,7 +602,7 @@ async function main() {
     };
     try {
       // Fetch and read together, so a page that comes back without its menu gets one more try.
-      const { menuDate, items, note: readNote } = await readAgainIfOdd(async () => {
+      const { menuDate, items, note: readNote, closed: readClosed } = await readAgainIfOdd(async () => {
         const html = await getPage(cfg);
         lastHtml = html;
         try {
@@ -600,7 +611,20 @@ async function main() {
           throw Object.assign(err, { unexpectedPage: true, pageText: html });
         }
       }, { label: cfg.id, wait: FIXTURES ? 0 : undefined });
-      const cleanItems = items.filter((i) => i.text).map((i) => (i.diet ? { text: i.text, diet: i.diet } : { text: i.text }));
+      // Closed notices are never dishes: "STÄNGT - GOD JUL" on every line means closed today,
+      // and the weekly dishes go with it. A stray "--" or "STÄNGT!" is just dropped.
+      const split = splitNotices(items.filter((i) => i.text), today);
+      const closed = readClosed || (menuDate === today ? split.closed : null);
+      if (closed) {
+        const same = prev && prev.closed && prev.menuDate === today && prev.closed.note === closed.note;
+        const since = prev && prev.closed ? prev.closed.since || today : today;
+        const c = { note: closed.note, since };
+        if (closed.until) c.until = closed.until;
+        places.push({ ...base, kind: 'daily', menuDate: today, readAt: same ? prev.readAt : now, items: [], note: cfg.note || '', closed: c });
+        console.log(`${cfg.id}: closed today, their page says "${closed.note}"${closed.until ? ` (back ${closed.until})` : ''}`);
+        continue;
+      }
+      const cleanItems = split.items.map((i) => (i.diet ? { text: i.text, diet: i.diet } : { text: i.text }));
       // Only a real menu replaces what we have. If the site shows nothing for today
       // (not posted yet, or a redesign broke the reader), keep the last menu we had;
       // the page labels it with its own date ("From Thursday · may have changed").
@@ -617,6 +641,7 @@ async function main() {
         places.push(keep ? { ...prev, ...base, note: prev.note || cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
         console.log(`${cfg.id}: nothing new for ${today}; ${keep ? `keeping the menu from ${prev.menuDate}` : 'no recent menu to keep'}`);
         places[places.length - 1].problem = `${today}: page read, but no menu for today`;
+        markHoliday(places[places.length - 1]);
         continue;
       }
       const same = prev && prev.menuDate === menuDate && JSON.stringify(prev.items) === JSON.stringify(cleanItems);
@@ -628,8 +653,20 @@ async function main() {
         items: cleanItems,
         note: readNote || cfg.note || '',
       });
+      if (menuDate !== today) markHoliday(places[places.length - 1]);
       console.log(`${cfg.id}: ${cleanItems.length} dishes for ${menuDate || 'no date'}${same ? ' (unchanged)' : ''}`);
     } catch (err) {
+      // The reader's landmark is missing, but the page itself says they're closed for a holiday
+      // ("Christmas closed - We'll see you in January"): that's a closed day, not a broken reader.
+      const notice = err.unexpectedPage && err.pageText ? findHolidayNotice(htmlToLines(err.pageText), today) : null;
+      if (notice) {
+        const same = prev && prev.closed && prev.menuDate === today && prev.closed.note === notice.note;
+        const c = { note: notice.note, since: prev && prev.closed ? prev.closed.since || today : today };
+        if (notice.until) c.until = notice.until;
+        places.push({ ...base, kind: 'daily', menuDate: today, readAt: same ? prev.readAt : now, items: [], note: cfg.note || '', closed: c });
+        console.log(`${cfg.id}: reader found no menu (${err.message}), but their page says "${notice.note}": closed today`);
+        continue;
+      }
       if (err.unexpectedPage && prev && prev.readBy === 'ai' && prev.menuDate === today) { places.push({ ...prev, ...base }); console.log(`${cfg.id}: reader still fails (${err.message}); keeping today's AI-read menu`); continue; }
       if (err.unexpectedPage && await tryAi(err.pageText, err.message)) continue;
       failures++;
@@ -639,10 +676,12 @@ async function main() {
       places.push(keep ? { ...prev, ...base, note: prev.note || cfg.note || '' } : { ...base, kind: 'daily', menuDate: null, readAt: null, items: [], note: cfg.note || '' });
       // Kept in the data file so a failing reader can be spotted without the run logs.
       places[places.length - 1].problem = `${today}: ${err.message}`.slice(0, 200);
+      markHoliday(places[places.length - 1]);
     }
   }
 
-  const output = { about: 'Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.', places };
+  // `day`: a red day or the Christmas stretch, so the page can mark fixed-menu cards on red days.
+  const output = { about: 'Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.', ...(holiday ? { day: { date: today, ...holiday } } : {}), places };
   const text = JSON.stringify(output, null, 2) + '\n';
   const before = existsSync(OUT) ? await readFile(OUT, 'utf8') : '';
   if (text !== before) {

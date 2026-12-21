@@ -11,6 +11,14 @@
 // - "No menu by 11:00": on a weekday from 11:00 Stockholm time, the place still has no
 //   menu for today. Either they're late or the site changed so the reader can't see it.
 //
+// Two quiet states, never alerts (Christmas 2026):
+// - "closed": their page says so ("Julledigt vi ses igen I Januari"). Alerts again only if
+//   the page still says closed after the date they gave, or for more than three weeks.
+// - "holiday": no menu on a red day or in the Christmas stretch (Monday of Christmas week
+//   to Trettondagen), and no notice. Probably closed. Normal rules apply again the next
+//   ordinary weekday, so a real redesign is never hidden for long.
+// Both close an open alert with a comment, since nothing is wrong.
+//
 // It compares data/menus.json from the last commit (the run before) with the file the
 // reader just wrote. Usage in the workflow: node scripts/watchdog.mjs <previous.json>
 // WATCHDOG_DRY=1 only prints what it would do. WATCHDOG_TEST=1 opens and closes one test
@@ -63,6 +71,24 @@ export function assess(prevData, nowData, now) {
     // Today's menu with one failed read is "wait and see" (30 Nov: a late 17:43 run got
     // one HTTP 500 from Masala and wrongly alerted "No menu for today").
     const hasToday = place.menuDate === date;
+    const base = { id: place.id, name: place.name, url: place.url };
+    if (place.closed && hasToday) {
+      const c = place.closed;
+      const weeks = c.since ? Math.round((Date.parse(date) - Date.parse(c.since)) / 86400000) : 0;
+      if (c.until && date > c.until) {
+        out.push({ ...base, state: 'alert', reason: `Their page still says closed ("${c.note}"), but they said they'd be back ${c.until}. They may have forgotten to update it, or the reader needs a look.` });
+      } else if (!c.until && weeks > 21) {
+        out.push({ ...base, state: 'alert', reason: `Their page has said closed ("${c.note}") since ${c.since}. They may have closed for good.` });
+      } else {
+        out.push({ ...base, state: 'closed', reason: `Their page says closed: "${c.note}"${c.until ? `, back ${c.until}` : ''}.` });
+      }
+      continue;
+    }
+    if (!hasToday && place.holiday && place.holiday.date === date) {
+      const h = place.holiday;
+      out.push({ ...base, state: 'holiday', reason: `No menu on ${h.name || 'a day in the Christmas holidays'}, and no notice on their page. Probably closed; normal checks resume on the next ordinary weekday.` });
+      continue;
+    }
     const fresh = hasToday && !place.problem;
     if (err && prevErr) {
       out.push({ id: place.id, name: place.name, url: place.url, state: 'alert', reason: `The reader couldn't read their site twice in a row today: ${err}. Their site has probably changed.` });
@@ -147,6 +173,11 @@ If this stays open for days, their site has changed for good and the reader can 
       }
       continue;
     }
+    if (v.state === 'closed' || v.state === 'holiday') {
+      if (existing) await close(existing, `Nothing wrong: ${v.reason} Closing (${now.date} ${now.time}).`);
+      if (autoIssue) await close(autoIssue, `${v.name} is closed today, so there's nothing to read. Closing.`);
+      continue;
+    }
     if (v.state === 'ok' && autoIssue) await close(autoIssue, `The normal reader works again: ${v.name} has today's menu (${now.date} ${now.time}). Closing.`);
     if (v.state === 'alert') {
       const body = `${v.reason}\n\nTheir site: ${v.url}\nChecked ${now.date} at ${now.time} (Stockholm). Run: ${runLink()}\n\nThe card keeps showing the last menu the reader had, with its date. This issue closes itself when the place reads fine again.${CC}`;
@@ -164,7 +195,8 @@ If this stays open for days, their site has changed for good and the reader can 
       await close(existing, `Reading works again: ${v.name} has today's menu (${now.date} ${now.time}). Closing.`);
     }
   }
-  console.log(`Watchdog: ${verdicts.filter((v) => v.state === 'alert').length} alert(s), ${verdicts.filter((v) => v.state === 'ok').length} fine, ${verdicts.filter((v) => v.state === 'auto').length} read automatically.`);
+  const n = (st) => verdicts.filter((v) => v.state === st).length;
+  console.log(`Watchdog: ${n('alert')} alert(s), ${n('ok')} fine, ${n('auto')} read automatically, ${n('closed')} closed, ${n('holiday')} probably closed for a holiday.`);
 }
 
 // Only one comment per issue per day, so a broken site gives one email a day, not one per run.

@@ -64,10 +64,15 @@
   }
 
   // What we can honestly say about one place today
+  // Closed (their page says so), holiday (no menu on a red day or in the Christmas stretch)
+  // and redday (a fixed menu on a red day) are quiet cards: no dishes, no price, just why.
   function classify(p, today) {
-    if (p.kind === 'fixed') return 'fixed';
+    var day = state.data && state.data.day;
+    if (p.kind === 'fixed') return day && day.date === today && day.kind === 'red' ? 'redday' : 'fixed';
+    if (p.closed && (p.menuDate === today || (p.closed.until && today < p.closed.until))) return 'closed';
     var hasItems = p.items && p.items.length > 0;
     if (hasItems && p.menuDate === today) return 'fresh';
+    if (p.holiday && p.holiday.date === today) return 'holiday';
     if (hasItems) return 'stale';
     return 'missing';
   }
@@ -85,6 +90,14 @@
   function onlyPork(p) {
     if (p.kind === 'fixed' || p.state === 'fixed' || !p.items || !p.items.length) return false;
     return p.items.every(dishIsPork);
+  }
+
+  var QUIET = { closed: true, holiday: true, redday: true };
+
+  // "Back Monday 11 January."
+  function backOn(iso) {
+    var d = new Date(iso + 'T12:00:00Z');
+    return 'Back ' + d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' }).replace(',', '') + '.';
   }
 
   var VEG_LEAD = /^(vegan(sk[at]?)?|vegetari(sk[at]?|an|ska)|veggie|veg|plant[\s-]?based|växtbaserad[et]?)\b[\s:·–-]*/i;
@@ -838,7 +851,9 @@
     if (!state.data) return;
 
     var places = state.data.places.map(function (p) {
-      return Object.assign({}, p, { walk: walkMinutes(p), state: classify(p, today) });
+      var st = classify(p, today);
+      var quiet = QUIET[st] ? { items: [], veg: false } : {};
+      return Object.assign({}, p, { walk: walkMinutes(p), state: st }, quiet);
     });
 
     // Banner when no daily menu is from the lunch week we're in. At weekends the lunch week
@@ -864,7 +879,7 @@
     function rank(id) { var i = state.sortHearts.indexOf(id); return i === -1 ? 999 : i; }
     renderShortlist();
 
-    var order = { fresh: 0, stale: 1, fixed: 2, missing: 3 };
+    var order = { fresh: 0, stale: 1, fixed: 2, missing: 3, closed: 3, holiday: 3, redday: 3 };
     places.sort(function (a, b) {
       // in a lunch, most hearted first; then places with a menu, then by walking time.
       // Your own hearts aren't sorted up here any more: they have Your hearts at the top.
@@ -970,6 +985,26 @@
     if (p.state === 'fixed') {
       node.classList.add('is-fixed');
       note.textContent = p.note || 'Same menu every day';
+    } else if (QUIET[p.state]) {
+      // Nothing to buy today, so no dishes and no price: only why, in words.
+      node.classList.remove('is-fixed');
+      node.classList.add('is-missing');
+      node.querySelector('.price-row').remove();
+      fresh.classList.add('is-missing');
+      if (p.state === 'closed') {
+        note.textContent = 'Closed today.' + (p.closed.until ? ' ' + backOn(p.closed.until) : '');
+        fresh.textContent = 'Their page says: “' + p.closed.note + '”';
+      } else if (p.state === 'redday') {
+        note.textContent = 'Red day. Probably closed today.';
+        fresh.textContent = p.url ? 'Their own page may say more.' : '';
+      } else {
+        var weekStartIso = weekStart(stockholmDate(new Date()));
+        var thisWeek = p.menuDate && p.menuDate >= weekStartIso;
+        note.textContent = p.holiday.kind === 'red'
+          ? 'Red day. Probably closed today.'
+          : (thisWeek ? 'No menu today.' : 'No menu this week.') + ' Probably closed for the holidays.';
+        fresh.textContent = p.url ? 'Their own page may say more.' : '';
+      }
     } else if (p.state === 'missing') {
       node.classList.add('is-missing');
       note.textContent = 'No menu found today.';
@@ -998,7 +1033,7 @@
         fresh.textContent = 'From ' + from + ' · may have changed' + (p.readBy === 'ai' ? ' · read automatically' : '');
       }
     }
-    addMenuPicture(node, p);
+    if (!QUIET[p.state]) addMenuPicture(node, p);
     addLinks(node, p);
     return node;
   }

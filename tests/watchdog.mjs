@@ -30,6 +30,18 @@ t('AI fallback read today\'s menu -> auto, not alert', states([place({ problem: 
 t('AI read reason passed on', assess({ places: [] }, { places: [place({ readBy: 'ai', autoRead: `${D}: no day sections found` })] }, mon('08:20'))[0].reason, 'no day sections found');
 t('normal reader back -> ok', states([place({ readBy: 'ai' })], [place({})], mon('09:20')), ['ok']);
 t('AI menu from yesterday, reader failing twice -> alert', states([place({ menuDate: '2026-11-20', readBy: 'ai', problem: `${D}: HTTP 404` })], [place({ menuDate: '2026-11-20', readBy: 'ai', problem: `${D}: HTTP 404` })], mon('08:20')), ['alert']);
+// Closed and holidays (Christmas 2026)
+const X = '2026-12-21';
+const xmas = (time, date = X, weekday = 1) => ({ date, time, weekday });
+t('closed notice -> closed, not alert', states([place({ menuDate: X, items: [], closed: { note: 'Julledigt', since: X, until: '2027-01-11' } })], [place({ menuDate: X, items: [], closed: { note: 'Julledigt', since: X, until: '2027-01-11' } })], xmas('11:20')), ['closed']);
+t('closed past their date -> alert', states([], [place({ menuDate: '2027-01-12', items: [], closed: { note: 'Julledigt', since: X, until: '2027-01-11' } })], xmas('08:20', '2027-01-12', 2)), ['alert']);
+t('closed on the day they said they reopen -> still closed', states([], [place({ menuDate: '2027-01-11', items: [], closed: { note: 'Julledigt', since: X, until: '2027-01-11' } })], xmas('08:20', '2027-01-11', 1)), ['closed']);
+t('closed, no date, 4 weeks -> alert', states([], [place({ menuDate: '2027-01-19', items: [], closed: { note: 'Stängt', since: X } })], xmas('08:20', '2027-01-19', 2)), ['alert']);
+t('closed note from yesterday, nothing today -> not closed', states([], [place({ menuDate: '2026-12-18', items: [], closed: { note: 'Stängt', since: '2026-12-18' } })], xmas('11:20')), ['alert']);
+t('holiday, landmark missing twice -> holiday', states([place({ menuDate: null, problem: `${X}: "LUNCH PRICE" heading not found`, holiday: { date: X, kind: 'stretch' } })], [place({ menuDate: null, problem: `${X}: "LUNCH PRICE" heading not found`, holiday: { date: X, kind: 'stretch' } })], xmas('07:20')), ['holiday']);
+t('holiday, old menu after 11:00 -> holiday', states([], [place({ menuDate: '2026-12-17', problem: `${X}: page read, but no menu for today`, holiday: { date: X, kind: 'stretch' } })], xmas('11:20')), ['holiday']);
+t('stale holiday mark from yesterday -> normal rules', states([], [place({ menuDate: '2026-12-17', problem: `${X}: page read, but no menu for today`, holiday: { date: '2026-12-18', kind: 'stretch' } })], xmas('11:20')), ['alert']);
+t('holiday but today\'s menu -> ok', states([], [place({ menuDate: X, holiday: { date: X, kind: 'stretch' } })], xmas('11:20')), ['ok']);
 t('stockholm time', stockholmNow(new Date('2026-11-23T10:07:00Z')), { date: D, time: '11:07', weekday: 1 });
 
 console.log(failed ? `${failed} failed` : 'All passed');
