@@ -82,32 +82,24 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-17",
-      "readAt": "2026-12-17T05:20:14.659Z",
+      "menuDate": "2026-12-21",
+      "readAt": "2026-12-21T10:20:18.525Z",
       "items": [
         {
-          "text": "Boeuf Bourguignon · Högrev – Rökt sidfläsk – Champinjoner – Pärllök – Potatispuré"
+          "text": "Kalvfärsbiff · Gräddsås – Sirapssauterad Kål – Lingon – Potatispuré"
         },
         {
-          "text": "Halstrad fångst · Sandefjordsås – Smörstekt svartrot – Krossad potatis – Örter"
+          "text": "Pocherad fångst · Bakad morot – Vitvinssås – Dillslungad Amandinepotatis"
         },
         {
-          "text": "Torsdags Dessert!"
+          "text": "Veckans: Fläskfilé pasta · Ostsås – Grönsaker – Tortiglioni – Grana padano – Rucola"
         },
         {
-          "text": "Veckans: Isterband · Dillstuvad potatis – Rödbetor – Kål & äpplesallad"
-        },
-        {
-          "text": "Bönchili · Guacamole – Nachos – Jasminris – Koriander",
+          "text": "Tortellini · Ostsås – Grönsaker – Grana padano – Rucola",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-21: page read, but no menu for today",
-      "holiday": {
-        "date": "2026-12-21",
-        "kind": "stretch"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
