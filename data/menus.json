@@ -1,7 +1,7 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "kind": "stretch"
   },
   "places": [
@@ -12,8 +12,8 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-21",
-      "readAt": "2026-12-21T05:20:22.681Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T05:20:18.930Z",
       "items": [
         {
           "text": "Metal: Grillad kycklinglår - rostad potatis – chimichurri - pepparmajonnäs"
@@ -34,44 +34,36 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-18",
-      "readAt": "2026-12-18T11:04:37.291Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T05:20:18.930Z",
       "items": [
         {
           "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
         },
         {
-          "text": "Veckans special: Mexican Bowl · Grillad gårdskyckling med sötpotatis och marinerat quinoa som serveras med marinerade svarta bönor, rostad majs, avokadoröra, lime & koriander"
+          "text": "Veckans special: Västkust Caesarsallad – romansallad toppad med räkor & rökt lax serveras med caesardressing, riven grana padano, sardeller samt krutonger"
         },
         {
-          "text": "Veckans special: Mexican Bowl · Vegetarisk bowl med friterad falafel, sötpotatis och marinerat quinoa som serveras med marinerade svarta bönor, rostad majs, avokadoröra, lime & koriander"
+          "text": "Veckans special: VEG Caesarsallad – romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
         },
         {
-          "text": "Kött: Fredags Grillen – kolgrillad gårdsgris med pommes & bea så klart!!"
+          "text": "Kött: Kooperativets juliga tisdags Grill – kolgrillad gårdsgris, pommes & bea så klart!!"
         },
         {
-          "text": "Fisk: Havets Wallenbergare serveras med krossad potatis smaksatt med västerbottenost, romsås samt citron och örter"
+          "text": "Fisk: Bakad kolja serveras med krossad potatis, gräslöksvelote, samt citron och örter"
         },
         {
-          "text": "Världen: Kooperativets Kebabtallrik på vedeldad gårdskyckling med smarrig kebabsås, frasiga pommes & goa kebab grönsaker"
+          "text": "East asia: Friterade kyckling Dumplings i krämig rödcurry smaksatt med limeblad serveras med grillad pak chuy och jasminris & koriander"
         },
         {
-          "text": "East asia: Asian dirty rice – med grillad gårdskyckling & tempurafriterade räkor med stekt kimchiris med grönsaker smaksatt med bryntsmör toppat med sojamajonnäs, rostad lök, koriander"
+          "text": "Indiskt: Kooperativets klassiska Butter Chicken – indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
         },
         {
-          "text": "Indiskt: Kadahi indisk curry på nattbakad högrev toppas med yoghurt serveras med basmatiris & koriander"
-        },
-        {
-          "text": "Vegetarisk: Kooperativets falafeltallrik på mungbönor med smarrig kebabsås, frasiga pommes & goa kebab grönsaker",
+          "text": "Vegetarisk: Friterade vegetariska Dumplings i krämig rödcurry smaksatt med limeblad serveras med grillad pak chuy och jasminris & koriander",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-21: page read, but no menu for today",
-      "holiday": {
-        "date": "2026-12-21",
-        "kind": "stretch"
-      }
+      "note": ""
     },
     {
       "id": "bistrot",
@@ -99,7 +91,12 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-22: week heading not found",
+      "holiday": {
+        "date": "2026-12-22",
+        "kind": "stretch"
+      }
     },
     {
       "id": "cuckoosnest",
@@ -110,8 +107,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-21",
-      "readAt": "2026-12-21T09:16:35.403Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T05:20:18.930Z",
       "items": [],
       "note": "",
       "closed": {
@@ -140,20 +137,20 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-21",
-      "readAt": "2026-12-21T07:20:17.675Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T05:20:18.930Z",
       "items": [
         {
-          "text": "Fisk: Champinjongratinerad koljafile med bacon, vitlök och vitvinssås, serveras med kokt potatis."
+          "text": "Fisk: Smörstekt torskfile med skagensås och marinerad fänkål, serveras med potatismos."
         },
         {
-          "text": "Kött: Köttbullar på kalvfärs med gräddsås och rårörda lingon, serveras med pressgurka och potatismos."
+          "text": "Kött: Stekt fläsk med raggmunk alternativt löksås och kokt potatis samt rårörda lingon."
         },
         {
-          "text": "Fried chicken: Friterad kyckling med chilimajo och jordnötssås, serveras med morot- och vitkålssallad samt jasminris."
+          "text": "Bao buns: Bao buns med sidfläsk, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo."
         },
         {
-          "text": "Vegetarisk: Friterad dumplings med chili mayo och jordnötssås, serveras med morot och vitkålssallad samt jasminris.",
+          "text": "Vegetarisk: Bao buns med tofu, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo.",
           "diet": "veg"
         },
         {
@@ -253,7 +250,12 @@
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
+      "problem": "2026-12-22: \"Nästa Veckas Meny\" tab not found",
+      "holiday": {
+        "date": "2026-12-22",
+        "kind": "stretch"
+      }
     },
     {
       "id": "mimolett",
@@ -406,9 +408,9 @@
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-21: \"LUNCH PRICE\" heading not found",
+      "problem": "2026-12-22: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-21",
+        "date": "2026-12-22",
         "kind": "stretch"
       }
     },
