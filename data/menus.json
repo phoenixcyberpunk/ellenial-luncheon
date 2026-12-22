@@ -91,12 +91,7 @@
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-22: week heading not found",
-      "holiday": {
-        "date": "2026-12-22",
-        "kind": "stretch"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -250,12 +245,7 @@
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-22: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2026-12-22",
-        "kind": "stretch"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
