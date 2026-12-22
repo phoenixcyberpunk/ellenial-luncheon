@@ -74,14 +74,14 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-21",
-      "readAt": "2026-12-21T10:20:18.525Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T06:20:19.091Z",
       "items": [
         {
-          "text": "Kalvfärsbiff · Gräddsås – Sirapssauterad Kål – Lingon – Potatispuré"
+          "text": "Schnitzel · Bearnaisesås – Pommes – Franska ärtor"
         },
         {
-          "text": "Pocherad fångst · Bakad morot – Vitvinssås – Dillslungad Amandinepotatis"
+          "text": "Halstrad Kolja · Rucolakräm – Bakad tomat – Rostad potatis – Friterad palsternacka"
         },
         {
           "text": "Veckans: Fläskfilé pasta · Ostsås – Grönsaker – Tortiglioni – Grana padano – Rucola"
@@ -91,12 +91,7 @@
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-22: week heading not found",
-      "holiday": {
-        "date": "2026-12-22",
-        "kind": "stretch"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -236,26 +231,21 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-21",
-      "readAt": "2026-12-21T06:20:21.145Z",
+      "menuDate": "2026-12-22",
+      "readAt": "2026-12-22T06:20:19.091Z",
       "items": [
         {
-          "text": "Tandoori Tikka Boti · kycklingfilé marinerad i lime, yoghurt och tandoori masala, i tandoorisås"
+          "text": "Chicken Shahi Korma · krämig kycklingfilégryta med malda pistage- och cashewnötter"
         },
         {
-          "text": "Lamb Punjabi Curry · lamm i sås av lök, tomat, paprika, ingefära, koriander och grön chili"
+          "text": "Lamb Chana Boti · lamm med kikärtor, tomat, färsk koriander, mynta och lime"
         },
         {
-          "text": "Baingan Mirch Masala · aubergine, paprika, tomat, kryddor och koriander",
+          "text": "Dal Zucchini · lätt kryddad linsgryta med zucchini, vitlök och ingefära",
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-22: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2026-12-22",
-        "kind": "stretch"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
