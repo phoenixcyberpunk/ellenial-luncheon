@@ -1,8 +1,9 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-23",
-    "kind": "stretch"
+    "date": "2026-12-24",
+    "kind": "red",
+    "name": "Julafton"
   },
   "places": [
     {
@@ -24,10 +25,11 @@
         }
       ],
       "note": "Earth is the vegetarian station.",
-      "problem": "2026-12-23: page read, but no menu for today",
+      "problem": "2026-12-24: page read, but no menu for today",
       "holiday": {
-        "date": "2026-12-23",
-        "kind": "stretch"
+        "date": "2026-12-24",
+        "kind": "red",
+        "name": "Julafton"
       }
     },
     {
@@ -39,12 +41,12 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-23",
-      "readAt": "2026-12-23T05:20:19.582Z",
+      "menuDate": "2026-12-24",
+      "readAt": "2026-12-24T05:20:18.413Z",
       "items": [],
       "note": "",
       "closed": {
-        "note": "STÄNGT - GOD JUL!",
+        "note": "STÄNGT - GOD JUL",
         "since": "2026-12-23"
       }
     },
@@ -57,8 +59,8 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-23",
-      "readAt": "2026-12-23T09:20:19.433Z",
+      "menuDate": "2026-12-24",
+      "readAt": "2026-12-24T05:20:18.413Z",
       "items": [],
       "note": "",
       "closed": {
@@ -75,8 +77,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-23",
-      "readAt": "2026-12-23T05:20:19.582Z",
+      "menuDate": "2026-12-24",
+      "readAt": "2026-12-24T05:20:18.413Z",
       "items": [],
       "note": "",
       "closed": {
@@ -105,22 +107,9 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-23",
-      "readAt": "2026-12-23T05:20:19.582Z",
+      "menuDate": "2026-12-24",
+      "readAt": "2026-12-24T05:20:18.413Z",
       "items": [
-        {
-          "text": "Fisk: Husets Fish and chips med tartarsås, serveras med rödlök, riven grana padano och ärtskott."
-        },
-        {
-          "text": "Kött: Wallenbergare med gräddsås och rårörda lingon, serveras med pressgurka och potatispure."
-        },
-        {
-          "text": "Asiatisk: (Pad Thai) Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
-        },
-        {
-          "text": "Vegetarisk: Vegetarisk dumplings med panang curry i kokosmjölk med grönsaker och limeblad serveras med jasminris.",
-          "diet": "veg"
-        },
         {
           "text": "Poke bowl: Ponzu marinerad lax eller räkor med sesamfrön, sushiris, romansallad, sojabönor, rädisa, picklad rödlök, mango och avokado, serveras med chili majo och koriander."
         },
@@ -204,18 +193,18 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-23",
-      "readAt": "2026-12-23T05:20:19.582Z",
+      "menuDate": "2026-12-24",
+      "readAt": "2026-12-24T05:20:18.413Z",
       "items": [
         {
-          "text": "Chicken Chettinad · sydindisk kycklinggryta i pepprig kryddblandning med kokos"
+          "text": "Aam Chicken · kycklingfilé i fruktig sås med kokosmjölk, mango, mynta och grön chili"
         },
         {
-          "text": "Keema Matter · kryddstark gryta med lammfärs och gröna ärtor"
+          "text": "Kolhapuri Gosht · het lammrätt med svartpeppar, kokosmjölk och koriander"
         },
         {
-          "text": "Pancharatan Dal · linsgryta på fem sorters linser med spiskummin, vitlök och koriander",
-          "diet": "vegan"
+          "text": "Paneer Khumbi Masala · paneer och svamp i mustig tomat- och löksås",
+          "diet": "veg"
         }
       ],
       "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
@@ -371,10 +360,11 @@
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-23: \"LUNCH PRICE\" heading not found",
+      "problem": "2026-12-24: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-23",
-        "kind": "stretch"
+        "date": "2026-12-24",
+        "kind": "red",
+        "name": "Julafton"
       }
     },
     {
