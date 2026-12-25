@@ -59,15 +59,13 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": null,
-      "readAt": null,
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T10:50:42.097Z",
       "items": [],
       "note": "",
-      "problem": "2026-12-25: week heading not found",
-      "holiday": {
-        "date": "2026-12-25",
-        "kind": "red",
-        "name": "Juldagen"
+      "closed": {
+        "note": "Stängt",
+        "since": "2026-12-25"
       }
     },
     {
@@ -209,13 +207,7 @@
           "diet": "veg"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-25: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2026-12-25",
-        "kind": "red",
-        "name": "Juldagen"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
