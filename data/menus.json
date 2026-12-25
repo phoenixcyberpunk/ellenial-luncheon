@@ -1,9 +1,9 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "kind": "red",
-    "name": "Julafton"
+    "name": "Juldagen"
   },
   "places": [
     {
@@ -25,11 +25,11 @@
         }
       ],
       "note": "Earth is the vegetarian station.",
-      "problem": "2026-12-24: page read, but no menu for today",
+      "problem": "2026-12-25: page read, but no menu for today",
       "holiday": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "kind": "red",
-        "name": "Julafton"
+        "name": "Juldagen"
       }
     },
     {
@@ -41,12 +41,12 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-24",
-      "readAt": "2026-12-24T05:20:18.413Z",
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T09:00:37.641Z",
       "items": [],
       "note": "",
       "closed": {
-        "note": "STÄNGT - GOD JUL",
+        "note": "STÄNGT - GOD JUL!",
         "since": "2026-12-23"
       }
     },
@@ -59,8 +59,8 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-24",
-      "readAt": "2026-12-24T09:20:20.270Z",
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T09:00:37.641Z",
       "items": [],
       "note": "",
       "closed": {
@@ -77,8 +77,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-24",
-      "readAt": "2026-12-24T05:20:18.413Z",
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T09:00:37.641Z",
       "items": [],
       "note": "",
       "closed": {
@@ -107,8 +107,8 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-24",
-      "readAt": "2026-12-24T05:20:18.413Z",
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T09:00:37.641Z",
       "items": [
         {
           "text": "Poke bowl: Ponzu marinerad lax eller räkor med sesamfrön, sushiris, romansallad, sojabönor, rädisa, picklad rödlök, mango och avokado, serveras med chili majo och koriander."
@@ -193,17 +193,17 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-24",
-      "readAt": "2026-12-24T05:20:18.413Z",
+      "menuDate": "2026-12-25",
+      "readAt": "2026-12-25T09:00:37.641Z",
       "items": [
         {
-          "text": "Aam Chicken · kycklingfilé i fruktig sås med kokosmjölk, mango, mynta och grön chili"
+          "text": "Malvani Chicken · kycklingfilé i sås av kokoskräm, röd chili och Malvani masala"
         },
         {
-          "text": "Kolhapuri Gosht · het lammrätt med svartpeppar, kokosmjölk och koriander"
+          "text": "Fish Tikka · marinerad, grillad laxfilé i husets kryddor, med tandoorisås"
         },
         {
-          "text": "Paneer Khumbi Masala · paneer och svamp i mustig tomat- och löksås",
+          "text": "Mix Veg Korma · säsongens grönsaker i krämig kormasås med kokosmjölk och nötter",
           "diet": "veg"
         }
       ],
@@ -360,11 +360,11 @@
         }
       ],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-24: \"LUNCH PRICE\" heading not found",
+      "problem": "2026-12-25: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-24",
+        "date": "2026-12-25",
         "kind": "red",
-        "name": "Julafton"
+        "name": "Juldagen"
       }
     },
     {
