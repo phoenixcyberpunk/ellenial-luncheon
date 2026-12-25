@@ -10,7 +10,9 @@ preview_urls = false
 [triggers]
 # UTC. Weekdays at :20 and :50, 04:20–10:50 UTC. The Worker itself only acts
 # 06:15–11:55 Stockholm time, so this covers both winter and summer time.
-crons = ["20,50 4-10 * * 1-5"]
+# Day names, never numbers: Cloudflare counts 1 = Sunday, so "1-5" is Sunday–Thursday
+# and the timer missed every Friday until 25 Dec 2026. (GitHub counts 1 = Monday.)
+crons = ["20,50 4-10 * * MON-FRI"]
 
 [observability]
 enabled = true

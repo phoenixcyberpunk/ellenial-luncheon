@@ -1,4 +1,5 @@
 // Tests for the backup timer's decision. Run: node tests/backup-timer.mjs
+import { readFileSync } from 'node:fs';
 import { decide, stockholm } from '../backup-timer/worker.js';
 
 let failed = 0;
@@ -29,6 +30,16 @@ t('06:20 Stockholm -> start', decide(new Date('2026-11-23T05:20:00Z'), []).start
 t('11:50 Stockholm -> start', decide(new Date('2026-11-23T10:50:00Z'), []).start, true);
 t('summer 12:50 Stockholm -> too late', decide(new Date('2026-06-15T10:50:00Z'), []).start, false);
 t('Saturday -> nothing', decide(new Date('2026-11-28T08:20:00Z'), []).start, false);
+
+// Public holidays that fall on a weekday still run: that run marks places as closed.
+t('Christmas Day on a Friday -> start', decide(new Date('2026-12-25T05:20:00Z'), [run('2026-12-24T12:14:39Z')]).start, true);
+t('New Year\'s Day on a Friday -> start', decide(new Date('2027-01-01T05:20:00Z'), [run('2026-12-31T10:20:02Z')]).start, true);
+
+// Cloudflare counts 1 = Sunday, so numbered weekdays are a trap. Only day names are allowed.
+const toml = readFileSync(new URL('../backup-timer/wrangler.toml', import.meta.url), 'utf8');
+const crons = [...toml.match(/^crons = \[(.*)\]/m)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+t('the timer has a schedule', crons.length > 0, true);
+t('every schedule says MON-FRI by name', crons.every((c) => c.split(' ')[4] === 'MON-FRI'), true);
 
 console.log(failed ? `${failed} failed` : 'All passed');
 process.exit(failed ? 1 : 0);
