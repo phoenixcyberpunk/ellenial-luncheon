@@ -763,3 +763,6 @@ h1 {
   /* The pork note is the chips' legend, so on computers it sits under them, on the right (Ellen, 15 Dec 2026). */
   #pork-note { text-align: right; }
 }
+
+/* Hidden for the moment it takes to swap the words to Swedish (ellenial-lang.js), so English never flashes. */
+.lang-wait body { visibility: hidden; }

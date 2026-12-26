@@ -68,6 +68,12 @@ Dishes whose name clearly says pork (fläsk, bacon, skinka, kassler…) get a �
 - **When you plan a lunch with friends**, your first name, hearts, pick and whether you're joining are stored on our server (Supabase, in Stockholm) so the others can see them. They're encrypted on your phone first, with a key that's only in the link, so the server can't read them; it sees random ids, scrambled text and when it was saved. Anyone you give the link to can read and join the lunch. The whole lunch is deleted after midnight, and you can use any name you like.
 - To keep the link working when you reopen the page, your phone remembers today's lunch, your first name and your answer's id in its own storage. Leaving the lunch forgets it.
 
+## Swedish and English
+
+The code is written in English and every text goes through `tx('…')`. The Swedish is in `sv.js`, one line per text: to change a Swedish text, change it there. A text that's missing shows in English, and `node tests/lang.mjs` says which ones are missing. The choice sits in ☰ Settings (Auto / Svenska / English, Auto follows the phone, saved on the phone only); `ellenial-lang.js` does the work and is the same file in Lunch and Weather. Test with `?lang=sv` or `?lang=en`.
+
+Dishes are never translated: they show as the restaurant wrote them. The notes in `places.json` are: **when you change a `note` or `includes` there, change its line in `sv.js` too.**
+
 ## Places
 
 | Place | How the menu is read |

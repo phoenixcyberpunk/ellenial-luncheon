@@ -4,6 +4,10 @@
 (function () {
   'use strict';
 
+  window.EllenialLang.page(); // the words in index.html, in the chosen language
+  var tx = window.tx;         // every text goes through tx(); the Swedish is in sv.js
+  var LOCALE = window.EllenialLang.lang === 'sv' ? 'sv-SE' : 'en-GB'; // for dates
+
   var TZ = 'Europe/Stockholm';
   // Walking times are counted from Lindholmen Science Park (Lindholmspiren 3–5).
   var ORIGIN = { lat: 57.7066, lon: 11.9405 };
@@ -22,7 +26,7 @@
     return new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }).format(d);
   }
   function weekdayName(d) {
-    return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'long' }).format(d);
+    return new Intl.DateTimeFormat(LOCALE, { timeZone: TZ, weekday: 'long' }).format(d);
   }
   function weekdayIndex(d) {
     var s = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, weekday: 'short' }).format(d);
@@ -97,7 +101,7 @@
   // "Back Monday 11 January."
   function backOn(iso) {
     var d = new Date(iso + 'T12:00:00Z');
-    return 'Back ' + d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' }).replace(',', '') + '.';
+    return tx('Back {date}.', { date: d.toLocaleDateString(LOCALE, { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Stockholm' }).replace(',', '') });
   }
 
   var VEG_LEAD = /^(vegan(sk[at]?)?|vegetari(sk[at]?|an|ska)|veggie|veg|plant[\s-]?based|växtbaserad[et]?)\b[\s:·–-]*/i;
@@ -156,7 +160,7 @@
     }
     renderShortlist();
     queueSave();
-    announce(on ? p.name + ' pinned to Your hearts. Top takes you there.' : p.name + ' removed from Your hearts.');
+    announce(tx(on ? '{place} pinned to Your hearts. Top takes you there.' : '{place} removed from Your hearts.', { place: p.name }));
   }
 
   // Hold whatever you're looking at in place while something above it changes height.
@@ -228,8 +232,8 @@
     document.getElementById('hearts-count').textContent = String(n);
     var hidden = n - shown.length;
     document.getElementById('hearts-note').textContent = hidden
-      ? (hidden === 1 ? '1 of them is hidden by your filters.' : hidden + ' of them are hidden by your filters.')
-      : 'Kept up here for today. They stay in the list below too.';
+      ? (hidden === 1 ? tx('1 of them is hidden by your filters.') : tx('{n} of them are hidden by your filters.', { n: hidden }))
+      : tx('Kept up here for today. They stay in the list below too.');
   }
 
   function matchesFilters(p) {
@@ -248,16 +252,16 @@
       // In a lunch: the number is everyone's hearts; the name list says who
       var who = heartedBy(p.id);
       count.textContent = who.length ? String(who.length) : '';
-      var list = who.length ? listNames(who) : 'nobody yet';
-      heart.setAttribute('aria-label', p.name + ': hearted by ' + list + '. ' + (on ? 'Remove your heart' : 'Add your heart'));
-      heart.title = 'Hearted by ' + list;
+      var list = who.length ? listNames(who) : tx('nobody yet');
+      heart.setAttribute('aria-label', tx('{place}: hearted by {names}.', { place: p.name, names: list }) + ' ' + (on ? tx('Remove your heart') : tx('Add your heart')));
+      heart.title = tx('Hearted by {names}', { names: list });
       node.classList.toggle('is-group-hearted', who.length > 0);
       updatePick(node, p, who.length);
     } else {
       updatePick(node, p, 0);
       count.textContent = '';
-      heart.setAttribute('aria-label', on ? p.name + ' is in Your hearts. Remove it' : 'Add ' + p.name + ' to Your hearts');
-      heart.title = on ? 'In Your hearts (tap to remove)' : 'Add to Your hearts';
+      heart.setAttribute('aria-label', tx(on ? '{place} is in Your hearts. Remove it' : 'Add {place} to Your hearts', { place: p.name }));
+      heart.title = on ? tx('In Your hearts (tap to remove)') : tx('Add to Your hearts');
       node.classList.remove('is-group-hearted');
     }
     node.classList.toggle('is-hearted', on);
@@ -273,13 +277,13 @@
     var chosen = !!(gp && gp.id === p.id);
     node.classList.toggle('is-picked', chosen);
     label.hidden = !chosen;
-    label.textContent = chosen ? '✓ We’re going here · picked by ' + gp.by : '';
+    label.textContent = chosen ? tx('✓ We’re going here · picked by {name}', { name: gp.by }) : '';
     var canPick = !!(plan.lunch && plan.loaded && myName() && (hearts > 0 || chosen));
     row.hidden = !canPick;
     if (!canPick) return;
     btn.className = chosen ? 'pick-btn btn-quiet' : (gp ? 'pick-btn btn-quiet' : 'pick-btn btn');
-    btn.textContent = chosen ? 'Undo pick' : gp ? 'Go here instead' : 'We’re going here';
-    btn.setAttribute('aria-label', chosen ? 'Undo the pick of ' + p.name : (gp ? 'Go to ' + p.name + ' instead' : 'We’re going to ' + p.name));
+    btn.textContent = chosen ? tx('Undo pick') : gp ? tx('Go here instead') : tx('We’re going here');
+    btn.setAttribute('aria-label', tx(chosen ? 'Undo the pick of {place}' : gp ? 'Go to {place} instead' : 'We’re going to {place}', { place: p.name }));
     btn.onclick = function () { setPick(chosen ? null : p.id); };
   }
 
@@ -302,8 +306,8 @@
     var n = ids.length;
     box.hidden = n === 0;
     document.body.classList.toggle('has-shortlist', n > 0);
-    var noun = n === 1 ? '1 place' : n + ' places';
-    document.getElementById('shortlist-text').textContent = (inLunch ? 'Hearted together · ' : 'Your hearts · ') + noun;
+    var noun = n === 1 ? tx('1 place') : tx('{n} places', { n: n });
+    document.getElementById('shortlist-text').textContent = (inLunch ? tx('Hearted together') : tx('Your hearts')) + ' · ' + noun;
     // On your own, Clear sits with Your hearts; in a lunch the bar keeps "Clear mine"
     var names = document.getElementById('shortlist-names');
     names.textContent = '';
@@ -315,14 +319,14 @@
       a.textContent = p.name;
       a.addEventListener('click', function (e) { e.preventDefault(); goTo(id, !inLunch); });
       names.appendChild(a);
-      if (inLunch) names.appendChild(document.createTextNode(' (' + listNames(heartedBy(id), true) + ')'));
+      if (inLunch) names.appendChild(document.createTextNode(' (' + listNames(heartedBy(id)) + ')'));
     });
     document.getElementById('ask-friends').hidden = inLunch;
     // With no hearts the bar is hidden, so "Plan lunch with friends" starts a lunch without hearting first
     var start = document.getElementById('plan-start');
     if (start) start.hidden = inLunch || n > 0 || !P();
     var clear = document.getElementById('shortlist-clear');
-    clear.textContent = inLunch ? 'Clear mine' : 'Clear';
+    clear.textContent = inLunch ? tx('Clear mine') : tx('Clear');
     clear.hidden = state.hearts.length === 0 || !inLunch;
     var stripClear = document.getElementById('hearts-clear');
     if (stripClear) stripClear.hidden = inLunch;
@@ -365,7 +369,7 @@
   // People who said they're not joining today don't count.
   function heartedBy(id) {
     var who = [];
-    if (!plan.out && isHearted(id)) who.push('you');
+    if (!plan.out && isHearted(id)) who.push(tx('you'));
     others().forEach(function (x) {
       if (!x.data.out && x.data.hearts.indexOf(id) !== -1) who.push(x.data.name);
     });
@@ -381,15 +385,14 @@
       .sort(function (a, b) { return b.n - a.n || a.i - b.i; })
       .map(function (x) { return x.id; });
   }
-  function listNames(who, short) {
+  function listNames(who) {
     if (!who.length) return '';
     var names = who.slice();
-    if (!short) names = names.map(function (n, i) { return n === 'you' && i === 0 ? 'you' : n; });
     if (names.length === 1) return names[0];
-    return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];
+    return names.slice(0, -1).join(', ') + tx(' and ') + names[names.length - 1];
   }
   function hostName() {
-    if (plan.host) return 'you';
+    if (plan.host) return ''; // you: the banner has its own line for that
     var h = others().filter(function (x) { return x.data.host; })[0];
     return h ? h.data.name : '';
   }
@@ -397,7 +400,7 @@
   // "We're going here": the newest pick in the lunch wins, whoever made it. Undoing a pick is a
   // newer pick of nothing, so it clears the place for everyone.
   function groupPick() {
-    var best = plan.pickAt ? { id: plan.pick, at: plan.pickAt, by: 'you' } : null;
+    var best = plan.pickAt ? { id: plan.pick, at: plan.pickAt, by: tx('you#by') } : null;
     others().forEach(function (x) {
       if (x.data.pickAt && (!best || x.data.pickAt > best.at)) best = { id: x.data.pick, at: x.data.pickAt, by: x.data.name };
     });
@@ -419,7 +422,7 @@
     queueSave();
     refreshLunch();
     var p = id && placeById(id);
-    announce(p ? 'Picked ' + p.name + '. Everyone in the lunch sees it.' : 'Pick undone.');
+    announce(p ? tx('Picked {place}. Everyone in the lunch sees it.', { place: p.name }) : tx('Pick undone.'));
   }
 
   function myData() {
@@ -452,10 +455,10 @@
     var code = e && e.code;
     if (code === 'lunch_ended' || code === 'lunch_not_found') { endLunch(); return; }
     var text = {
-      lunch_full: 'This lunch is full (30 people), so your hearts stay on this phone.',
-      offline: 'Couldn’t reach the lunch just now. Your hearts are kept on this phone and sent when you’re back online.',
-      rate_limited: 'Too many new lunches from here right now. Try again in a while.'
-    }[code] || 'Something went wrong with the lunch. Try again in a moment.';
+      lunch_full: tx('This lunch is full (30 people), so your hearts stay on this phone.'),
+      offline: tx('Couldn’t reach the lunch just now. Your hearts are kept on this phone and sent when you’re back online.'),
+      rate_limited: tx('Too many new lunches from here right now. Try again in a while.')
+    }[code] || tx('Something went wrong with the lunch. Try again in a moment.');
     announce(text);
     var t = document.getElementById('lunch-text');
     if (t && plan.lunch) t.textContent = text;
@@ -490,7 +493,7 @@
       var gpId = gp ? gp.id : null;
       if (!first && gpId !== plan.lastPick) {
         var gpPlace = gp && placeById(gp.id);
-        announce(gpPlace ? gp.by + ' picked ' + gpPlace.name + '.' : 'The pick was undone.');
+        announce(gpPlace ? tx('{name} picked {place}.', { name: gp.by, place: gpPlace.name }) : tx('The pick was undone.'));
       }
       plan.lastPick = gpId;
       if (first && !mine && myName()) queueSave(); // join with the hearts you already had
@@ -553,7 +556,7 @@
     forgetLunch();
     plan.ended = true;
     refreshLunch();
-    announce('This lunch has ended.');
+    announce(tx('This lunch has ended.'));
   }
 
   // On page open: a link in the address wins, else a lunch you're in today on this phone.
@@ -591,8 +594,8 @@
       if (plan.ended) {
         box.hidden = false;
         box.classList.add('is-ended');
-        title.textContent = 'This lunch has ended';
-        text.textContent = 'Lunch links work for one day, and everything in them is deleted at midnight, on purpose. Here are today’s menus.';
+        title.textContent = tx('This lunch has ended');
+        text.textContent = tx('Lunch links work for one day, and everything in them is deleted at midnight, on purpose. Here are today’s menus.');
         document.getElementById('lunch-goto').hidden = true;
         box.classList.remove('is-picked');
         nameForm.hidden = true; share.hidden = true; outBtn.hidden = true; leave.hidden = true; ok.hidden = false;
@@ -611,28 +614,28 @@
     go.hidden = !gpPlace;
     box.classList.toggle('is-picked', !!gpPlace);
     if (gpPlace) {
-      title.textContent = 'We’re going to ' + gpPlace.name;
-      go.textContent = 'Show ' + gpPlace.name;
+      title.textContent = tx('We’re going to {place}', { place: gpPlace.name });
+      go.textContent = tx('Show {place}', { place: gpPlace.name });
       go.onclick = function () { goTo(gpPlace.id); };
     } else {
-      title.textContent = host === 'you' ? 'You’re planning lunch' : host ? host + ' is planning lunch' : 'Planning lunch together';
+      title.textContent = plan.host ? tx('You’re planning lunch') : host ? tx('{name} is planning lunch', { name: host }) : tx('Planning lunch together');
     }
     if (!plan.loaded) {
-      text.textContent = 'Opening the lunch…';
+      text.textContent = tx('Opening the lunch…');
     } else {
       var joined = [], notJoining = 0;
-      if (myName()) { if (plan.out) notJoining++; else joined.push('you'); }
+      if (myName()) { if (plan.out) notJoining++; else joined.push(tx('you')); }
       others().forEach(function (x) { if (x.data.out) notJoining++; else joined.push(x.data.name); });
-      var line = plan.out ? 'You’re not joining today. '
-        : gpPlace ? 'Picked by ' + gp.by + '. Anyone can change it. '
-        : 'Heart the places you’d like. ';
-      line += joined.length ? 'Eating: ' + listNames(joined) + '.' : 'Nobody has joined yet.';
-      if (notJoining) line += ' ' + notJoining + ' not joining today.';
+      var line = (plan.out ? tx('You’re not joining today.')
+        : gpPlace ? tx('Picked by {name}. Anyone can change it.', { name: gp.by })
+        : tx('Heart the places you’d like.')) + ' ';
+      line += joined.length ? tx('Eating: {names}.', { names: listNames(joined) }) : tx('Nobody has joined yet.');
+      if (notJoining) line += ' ' + tx('{n} not joining today.', { n: notJoining });
       text.textContent = line;
     }
     var needsName = !myName();
     nameForm.hidden = !needsName;
-    outBtn.textContent = plan.out ? 'I’m joining after all' : 'Not joining today';
+    outBtn.textContent = plan.out ? tx('I’m joining after all') : tx('Not joining today');
     outBtn.setAttribute('aria-pressed', String(plan.out));
     outBtn.hidden = needsName;
   }
@@ -713,7 +716,7 @@
       if (!name) return;
       var btn = document.getElementById('ask-create');
       btn.disabled = true;
-      btn.textContent = 'Making the link…';
+      btn.textContent = tx('Making the link…');
       err.hidden = true;
       P().create().then(function (lunch) {
         plan.ended = false;
@@ -722,28 +725,28 @@
           document.getElementById('ask-form').hidden = true;
           showShare();
           document.getElementById('ask-copy').focus();
-          announce('Your lunch link is ready.');
+          announce(tx('Your lunch link is ready.'));
         });
       }).catch(function (e2) {
         err.textContent = {
-          rate_limited: 'Too many new lunches from here right now. Try again in a while.',
-          offline: 'Couldn’t reach the server. Check your connection and try again.'
-        }[e2 && e2.code] || 'The link couldn’t be made. Try again in a moment.';
+          rate_limited: tx('Too many new lunches from here right now. Try again in a while.'),
+          offline: tx('Couldn’t reach the server. Check your connection and try again.')
+        }[e2 && e2.code] || tx('The link couldn’t be made. Try again in a moment.');
         err.hidden = false;
       }).then(function () {
         btn.disabled = false;
-        btn.textContent = 'Create link';
+        btn.textContent = tx('Create link');
       });
     });
 
     document.getElementById('ask-native').addEventListener('click', function () {
-      navigator.share({ title: 'Lunch today?', text: 'Heart the places you’d like for lunch:', url: document.getElementById('ask-link').value })
+      navigator.share({ title: tx('Lunch today?'), text: tx('Heart the places you’d like for lunch:'), url: document.getElementById('ask-link').value })
         .catch(function () { /* closed the share sheet */ });
     });
     document.getElementById('ask-copy').addEventListener('click', function () {
       var field = document.getElementById('ask-link');
       var btn = this;
-      function done() { btn.textContent = 'Copied'; announce('Link copied.'); window.setTimeout(function () { btn.textContent = 'Copy link'; }, 2000); }
+      function done() { btn.textContent = tx('Copied'); announce(tx('Link copied.')); window.setTimeout(function () { btn.textContent = tx('Copy link'); }, 2000); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(field.value).then(done, function () { field.select(); });
       } else { field.select(); }
@@ -758,7 +761,7 @@
       queueSave();
       renderLunchBanner();
       refreshLunch();
-      announce('Thanks, ' + name + '. Your hearts are shared with the lunch.');
+      announce(tx('Thanks, {name}. Your hearts are shared with the lunch.', { name: name }));
       var out = document.getElementById('lunch-out');
       if (out) out.focus();
     });
@@ -766,7 +769,7 @@
       plan.out = !plan.out;
       queueSave();
       refreshLunch();
-      announce(plan.out ? 'Marked as not joining today.' : 'You’re joining. Your hearts count again.');
+      announce(plan.out ? tx('Marked as not joining today.') : tx('You’re joining. Your hearts count again.'));
     });
     document.getElementById('lunch-leave').addEventListener('click', function () {
       // Leaving tells the others you're not coming, then forgets the lunch on this phone
@@ -775,7 +778,7 @@
       window.setTimeout(function () {
         forgetLunch();
         refreshLunch();
-        announce('You left the lunch. Your hearts stay on this phone.');
+        announce(tx('You left the lunch. Your hearts stay on this phone.'));
       }, 400);
     });
     document.getElementById('lunch-ok').addEventListener('click', function () {
@@ -865,9 +868,9 @@
     if (daily.length && !thisWeeks.length) {
       var latest = daily.map(function (p) { return p.menuDate; }).sort().pop();
       var fromWeek = latest ? isoWeek(latest) : null;
-      banner.querySelector('.banner__title').textContent = 'Menus for week ' + lunchWeek + ' aren’t out yet';
-      banner.querySelector('.banner__text').textContent = (fromWeek ? 'Showing the latest menus, from week ' + fromWeek + '. ' : 'Showing the latest menus we have. ') +
-        'They may have changed, so check the place’s own page before you walk over. New menus are read every weekday morning.';
+      banner.querySelector('.banner__title').textContent = tx('Menus for week {n} aren’t out yet', { n: lunchWeek });
+      banner.querySelector('.banner__text').textContent = (fromWeek ? tx('Showing the latest menus, from week {n}.', { n: fromWeek }) : tx('Showing the latest menus we have.')) + ' ' +
+        tx('They may have changed, so check the place’s own page before you walk over. New menus are read every weekday morning.');
       banner.hidden = false;
     }
 
@@ -902,16 +905,16 @@
 
     var freshCount = places.filter(function (p) { return p.state === 'fresh'; }).length;
     // One quiet line under the heading: the day and week number, then what's on today
-    var dayWeek = weekdayName(now) + ', week ' + week;
+    var dayWeek = capital(weekdayName(now)) + ', ' + tx('week {n}', { n: week });
     var phone = window.matchMedia && window.matchMedia('(max-width: 759px)').matches;
-    summary.textContent = dayWeek + ' · ' + (weekend
-      ? places.length + ' places · no weekday lunch today'
-      : places.length + ' places · ' + freshCount + ' with today’s menu');
-    if (state.here) summary.textContent += ' · nearest to you first';
-    else if (!phone) summary.textContent += ' · sorted by walking time' + (anyHearts ? ' · most hearted first' : '');
+    summary.textContent = dayWeek + ' · ' + tx('{n} places', { n: places.length }) + ' · ' + (weekend
+      ? tx('no weekday lunch today')
+      : tx('{n} with today’s menu', { n: freshCount }));
+    if (state.here) summary.textContent += ' · ' + tx('nearest to you first');
+    else if (!phone) summary.textContent += ' · ' + tx('sorted by walking time') + (anyHearts ? ' · ' + tx('most hearted first') : '');
 
     if (!shown.length) {
-      addEmpty(list, 'No places match these filters. Turn one off to see more.');
+      addEmpty(list, tx('No places match these filters. Turn one off to see more.'));
       return;
     }
     shown.forEach(function (p) { list.appendChild(card(p)); });
@@ -923,7 +926,7 @@
   function fillJump(jump, shown) {
     var box = document.getElementById('jump-box');
     if (shown.length < 2) return;
-    document.getElementById('jump-toggle').textContent = 'Jump to a place (' + shown.length + ')';
+    document.getElementById('jump-toggle').textContent = tx('Jump to a place') + ' (' + shown.length + ')';
     shown.forEach(function (p, i) {
       // Each name and its following dot stay together, so a line never starts with a dot
       var item = document.createElement('span');
@@ -947,6 +950,18 @@
     box.hidden = false;
   }
 
+  function capital(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  // A place's own words from places.json (note, price) in the chosen language. Dishes are never translated.
+  // Two texts are part fixed, part number: "From 129 kr" and Masala's "Menu 3 of 4 this week. …".
+  function placeText(text) {
+    var from = /^From (\d.*)$/.exec(text);
+    if (from) return tx('From {price}', { price: from[1] });
+    var menu = /^Menu (\d) of 4 this week\. (.+)$/.exec(text);
+    if (menu) return tx('Menu {n} of 4 this week.', { n: menu[1] }) + ' ' + tx(menu[2]);
+    return tx(text);
+  }
+
   function addEmpty(list, text) {
     var p = document.createElement('p');
     p.className = 'empty';
@@ -960,7 +975,7 @@
     var name = node.querySelector('.name');
     name.textContent = p.name;
     if (p.url) name.href = p.url; else name.removeAttribute('href');
-    node.querySelector('.walk').textContent = p.walk != null ? p.walk + ' min' + (state.here ? ' from you' : '') : '';
+    node.querySelector('.walk').textContent = p.walk != null ? p.walk + ' min' + (state.here ? ' ' + tx('from you') : '') : '';
 
     // Heart: an outlined heart; once tapped it fills (a change of shape, not just colour)
     // on a Periwinkle background. Screen readers hear "on your shortlist".
@@ -971,11 +986,11 @@
     var amount = node.querySelector('.price-amount');
     var incl = node.querySelector('.price-incl');
     if (p.price) {
-      amount.textContent = p.price;
-      incl.textContent = p.includes ? 'incl. ' + p.includes : '';
+      amount.textContent = placeText(p.price);
+      incl.textContent = p.includes ? tx('incl. {what}', { what: tx(p.includes) }) : '';
     } else {
       node.querySelector('.price-row').classList.add('is-unknown');
-      amount.textContent = 'Price not on their site';
+      amount.textContent = tx('Price not on their site');
     }
 
     var ul = node.querySelector('.dishes');
@@ -984,7 +999,7 @@
 
     if (p.state === 'fixed') {
       node.classList.add('is-fixed');
-      note.textContent = p.note || 'Same menu every day';
+      note.textContent = placeText(p.note || 'Same menu every day');
     } else if (QUIET[p.state]) {
       // Nothing to buy today, so no dishes and no price: only why, in words.
       node.classList.remove('is-fixed');
@@ -992,45 +1007,45 @@
       node.querySelector('.price-row').remove();
       fresh.classList.add('is-missing');
       if (p.state === 'closed') {
-        note.textContent = 'Closed today.' + (p.closed.until ? ' ' + backOn(p.closed.until) : '');
-        fresh.textContent = 'Their page says: “' + p.closed.note + '”';
+        note.textContent = tx('Closed today.') + (p.closed.until ? ' ' + backOn(p.closed.until) : '');
+        fresh.textContent = tx('Their page says: “{note}”', { note: p.closed.note });
       } else if (p.state === 'redday') {
-        note.textContent = 'Red day. Probably closed today.';
-        fresh.textContent = p.url ? 'Their own page may say more.' : '';
+        note.textContent = tx('Red day. Probably closed today.');
+        fresh.textContent = p.url ? tx('Their own page may say more.') : '';
       } else {
         var weekStartIso = weekStart(stockholmDate(new Date()));
         var thisWeek = p.menuDate && p.menuDate >= weekStartIso;
         note.textContent = p.holiday.kind === 'red'
-          ? 'Red day. Probably closed today.'
-          : (thisWeek ? 'No menu today.' : 'No menu this week.') + ' Probably closed for the holidays.';
-        fresh.textContent = p.url ? 'Their own page may say more.' : '';
+          ? tx('Red day. Probably closed today.')
+          : (thisWeek ? tx('No menu today.') : tx('No menu this week.')) + ' ' + tx('Probably closed for the holidays.');
+        fresh.textContent = p.url ? tx('Their own page may say more.') : '';
       }
     } else if (p.state === 'missing') {
       node.classList.add('is-missing');
-      note.textContent = 'No menu found today.';
+      note.textContent = tx('No menu found today.');
       fresh.classList.add('is-missing');
-      fresh.textContent = p.url ? 'Their own page may have it.' : '';
+      fresh.textContent = p.url ? tx('Their own page may have it.') : '';
     } else {
       (p.items || []).forEach(function (it) {
         if (state.filters.nopork && dishIsPork(it)) return;
         ul.appendChild(dishItem(it));
       });
       foldDishes(node, ul, p);
-      if (p.note) note.textContent = p.note;
+      if (p.note) note.textContent = placeText(p.note);
       if (p.state === 'fresh') {
-        fresh.textContent = 'Updated ' + stockholmTime(new Date(p.readAt)) + (p.readBy === 'ai' ? ' · read automatically' : '');
+        fresh.textContent = tx('Updated {time}', { time: stockholmTime(new Date(p.readAt)) }) + (p.readBy === 'ai' ? ' · ' + tx('read automatically') : '');
       } else {
         fresh.classList.add('is-stale');
         // "From Thursday" this week, "From last Friday" if it's from an earlier week
-        var from = 'an earlier day';
+        var from = tx('From an earlier day');
         var now = new Date(), today = stockholmDate(now);
         if (p.menuDate) {
           var menuDay = new Date(p.menuDate + 'T12:00:00Z');
           var daysAgo = Math.round((new Date(today + 'T12:00:00Z') - menuDay) / 86400000);
           var todayIdx = weekdayIndex(now) || 7;
-          from = (daysAgo >= todayIdx ? 'last ' : '') + weekdayName(menuDay);
+          from = tx(daysAgo >= todayIdx ? 'From last {day}' : 'From {day}', { day: weekdayName(menuDay) });
         }
-        fresh.textContent = 'From ' + from + ' · may have changed' + (p.readBy === 'ai' ? ' · read automatically' : '');
+        fresh.textContent = from + ' · ' + tx('may have changed') + (p.readBy === 'ai' ? ' · ' + tx('read automatically') : '');
       }
     }
     if (!QUIET[p.state]) addMenuPicture(node, p);
@@ -1045,9 +1060,9 @@
     var btn = node.querySelector('.menu-pic');
     var img = btn.querySelector('.menu-pic__img');
     img.src = p.image.src;
-    var when = p.image.updated ? ' · updated ' + shortDate(p.image.updated) : '';
-    btn.querySelector('.menu-pic__label').textContent = 'Menu picture from their site' + when + ' · tap to enlarge';
-    btn.setAttribute('aria-label', 'Show ' + p.name + "'s menu picture full size");
+    var when = p.image.updated ? ' · ' + tx('updated {date}', { date: shortDate(p.image.updated) }) : '';
+    btn.querySelector('.menu-pic__label').textContent = tx('Menu picture from their site') + when + ' · ' + tx('tap to enlarge');
+    btn.setAttribute('aria-label', tx('Show the menu picture from {place} full size', { place: p.name }));
     btn.hidden = false;
     btn.addEventListener('click', function () { openPicture(p); });
   }
@@ -1055,10 +1070,10 @@
   function openPicture(p) {
     var dlg = document.getElementById('pic-view');
     if (!dlg || typeof dlg.showModal !== 'function') { window.open(p.image.src, '_blank', 'noopener'); return; }
-    document.getElementById('pic-view-title').textContent = p.name + ' · menu';
+    document.getElementById('pic-view-title').textContent = p.name + ' · ' + tx('menu');
     var img = document.getElementById('pic-view-img');
     img.src = p.image.src;
-    img.alt = 'Picture of ' + p.name + "'s menu, from their website";
+    img.alt = tx('Picture of the menu at {place}, from their website', { place: p.name });
     var src = document.getElementById('pic-view-source');
     src.href = p.image.from || p.url || '#';
     dlg.showModal();
@@ -1066,7 +1081,7 @@
 
   function shortDate(iso) {
     var d = new Date(iso + 'T12:00:00Z');
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
+    return d.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short', timeZone: 'Europe/Stockholm' });
   }
 
   (function setUpPictureView() {
@@ -1109,7 +1124,7 @@
       if (isVeg) {
         if (label) tag.appendChild(document.createTextNode(' · '));
         tag.appendChild(document.createTextNode(isVegan ? 'Vegan ' : 'Veg '));
-        tag.appendChild(emojiNode(isVegan ? '🌱' : '🥦', isVegan ? 'vegan' : 'vegetarian'));
+        tag.appendChild(emojiNode(isVegan ? '🌱' : '🥦', isVegan ? tx('vegan') : tx('vegetarian')));
       }
       li.appendChild(tag);
     }
@@ -1122,7 +1137,7 @@
     name.textContent = split.name;
     if (!isVeg && dishIsPork(it)) {
       li.setAttribute('data-pork', '');
-      var pig = emojiNode('🐷', 'looks like pork');
+      var pig = emojiNode('🐷', tx('looks like pork'));
       pig.classList.add('pork');
       name.appendChild(pig);
     }
@@ -1160,7 +1175,7 @@
       var open = !!state.open[p.id];
       hideable.forEach(function (li) { li.hidden = !open; });
       btn.setAttribute('aria-expanded', String(open));
-      btn.textContent = open ? 'Show fewer dishes' : 'Show all ' + items.length + ' dishes';
+      btn.textContent = open ? tx('Show fewer dishes') : tx('Show all {n} dishes', { n: items.length });
     }
     btn.addEventListener('click', function () { state.open[p.id] = !state.open[p.id]; apply(); });
     apply();
@@ -1202,10 +1217,10 @@
   // Both open in a new tab; the map link only carries the place's position, nothing about you.
   function addLinks(node, p) {
     var row = node.querySelector('.links');
-    if (p.url) row.appendChild(linkTo(p.url, 'Lunch page', 'Open ' + p.name + '’s lunch page'));
+    if (p.url) row.appendChild(linkTo(p.url, tx('Lunch page'), tx('Open the lunch page of {place}', { place: p.name })));
     if (typeof p.lat === 'number' && typeof p.lon === 'number') {
       var map = 'https://www.openstreetmap.org/?mlat=' + p.lat + '&mlon=' + p.lon + '#map=18/' + p.lat + '/' + p.lon;
-      row.appendChild(linkTo(map, 'Map', 'Show ' + p.name + ' on OpenStreetMap'));
+      row.appendChild(linkTo(map, tx('Map'), tx('Show {place} on OpenStreetMap', { place: p.name })));
     }
     if (!row.children.length) row.hidden = true;
   }
@@ -1215,7 +1230,7 @@
     a.href = href;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
-    a.setAttribute('aria-label', label + ' (opens in a new tab)');
+    a.setAttribute('aria-label', label + ' ' + tx('(opens in a new tab)'));
     a.textContent = text + ' ↗';
     return a;
   }
@@ -1239,14 +1254,14 @@
     note.textContent = '';
     if (!state.filters.nopork && !anyPig) { note.hidden = true; return; }
     if (state.filters.nopork) {
-      note.appendChild(document.createTextNode('Hiding dishes that look like pork ('));
-      note.appendChild(emojiNode('🐷', 'pig'));
+      note.appendChild(document.createTextNode(tx('Hiding dishes that look like pork (')));
+      note.appendChild(emojiNode('🐷', tx('pig')));
       note.appendChild(document.createTextNode('), '));
     } else {
-      note.appendChild(emojiNode('🐷', 'pig'));
-      note.appendChild(document.createTextNode(' = looks like pork, '));
+      note.appendChild(emojiNode('🐷', tx('pig')));
+      note.appendChild(document.createTextNode(tx(' = looks like pork, ')));
     }
-    note.appendChild(document.createTextNode('guessed from the dish name. Ask to be sure.'));
+    note.appendChild(document.createTextNode(tx('guessed from the dish name. Ask to be sure.')));
     note.hidden = false;
   }
 
@@ -1266,20 +1281,21 @@
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function (data) { state.data = data; })
       .catch(function () {
-        document.getElementById('summary').textContent = 'Today’s menus couldn’t be loaded. Check your connection and reload the page.';
+        document.getElementById('summary').textContent = tx('Today’s menus couldn’t be loaded. Check your connection and reload the page.');
       });
   }
 
-  // The shared Ellenial ☰ (ellenial-settings.js, 8–15 Dec 2026): Settings with the theme. Lunch is English
-  // only for now, so there's no language row yet.
+  // The shared Ellenial ☰ (ellenial-settings.js, 8–15 Dec 2026): Settings with the
+  // language (ellenial-lang.js) and the theme.
   function mountThemeSwitch() {
     var slot = document.getElementById('menu-slot');
     if (!slot || !window.EllenialSettings) return;
-    slot.replaceWith(window.EllenialSettings.button({ label: 'Settings', onclick: function () {
+    slot.replaceWith(window.EllenialSettings.button({ label: tx('Settings'), onclick: function () {
       window.EllenialSettings.open({
-        title: 'Settings', done: 'Done', close: 'Close', saved: 'Saved on this phone only.', lang: null,
-        about: ['Menus come from each restaurant\u2019s site, so check theirs before you walk over.'],
-        theme: { label: 'Theme', hint: 'Auto follows your phone.', labels: { auto: 'Auto', light: 'Light', dark: 'Dark' } }
+        title: tx('Settings'), done: tx('Done'), close: tx('Close'), saved: tx('Saved on this phone only.'),
+        lang: { label: tx('Language'), hint: tx('Auto follows your phone.'), get: window.EllenialLang.get, set: window.EllenialLang.set },
+        about: [tx('Menus come from each restaurant’s site, so check theirs before you walk over.')],
+        theme: { label: tx('Theme'), hint: tx('Auto follows your phone.'), labels: { auto: tx('Auto'), light: tx('Light'), dark: tx('Dark') } }
       });
     } }));
   }
@@ -1305,25 +1321,25 @@
       if (state.here) {
         setHere(null);
         say('');
-        announce('Walking times are from Lindholmen Science Park again.');
+        announce(tx('Walking times are from Lindholmen Science Park again.'));
         return;
       }
       asking = true;
-      say('Finding where you are…');
+      say(tx('Finding where you are…'));
       navigator.geolocation.getCurrentPosition(function (pos) {
         asking = false;
         var here = { lat: pos.coords.latitude, lon: pos.coords.longitude };
         var away = metresBetween(ORIGIN, here);
         if (away > NEAR_ME_MAX_M) {
           var km = Math.round(away / 1000);
-          say('You’re about ' + (km < 1 ? 1 : km) + ' km from Lindholmen, so walking times stay from Lindholmen Science Park.');
+          say(tx('You’re about {km} km from Lindholmen, so walking times stay from Lindholmen Science Park.', { km: km < 1 ? 1 : km }));
           return;
         }
         setHere(here);
-        say('Walking times are now from where you are. Your location stays on this phone and isn’t saved. Tap Near me again for Science Park.');
+        say(tx('Walking times are now from where you are. Your location stays on this phone and isn’t saved. Tap Near me again for Science Park.'));
       }, function () {
         asking = false;
-        say('Couldn’t get your location, so walking times stay from Lindholmen Science Park. You can allow location in your browser and tap Near me again.');
+        say(tx('Couldn’t get your location, so walking times stay from Lindholmen Science Park. You can allow location in your browser and tap Near me again.'));
       }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
     });
   }
@@ -1350,7 +1366,7 @@
       });
       renderShortlist();
       queueSave();
-      announce('Your hearts are cleared.');
+      announce(tx('Your hearts are cleared.'));
       var first = document.querySelector('.card .heart');
       if (first) first.focus({ preventScroll: true });
     });
