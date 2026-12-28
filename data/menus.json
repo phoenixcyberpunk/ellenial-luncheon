@@ -39,11 +39,39 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": null,
-      "readAt": null,
-      "items": [],
+      "menuDate": "2026-12-21",
+      "readAt": "2026-12-28T05:50:39.553Z",
+      "items": [
+        {
+          "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
+        },
+        {
+          "text": "Veckans special: Västkust Caesarsallad – romansallad toppad med räkor & rökt lax serveras med caesardressing, riven grana padano, sardeller samt krutonger"
+        },
+        {
+          "text": "Veckans special: VEG Caesarsallad – romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
+        },
+        {
+          "text": "Kött: Kooperativets klassiska Köttbulle måndag serveras med potatispuré, gräddsås, rårörda lingon & pressgurka"
+        },
+        {
+          "text": "Fisk: Pocherad torsk serveras med potatispuré, blåmusselsås, gröna ärtor och örtsallad"
+        },
+        {
+          "text": "Världen: Vedeldad kycklingfile med parmesanpotatis, örtaioli & rödvinssås"
+        },
+        {
+          "text": "East asia: Chicken cashew – wokad kyckling med grönsaker i ostronsås med cashewnötter serveras med jasminris & koriander"
+        },
+        {
+          "text": "Indiskt: Chicken Tikka Masala– Indisk currygryta med kyckling med rostad mandel serveras med mango chutney, basmatiris & koriander och Naan"
+        },
+        {
+          "text": "Vegetarisk: Vegetarisk Quorn cashew – wokad quorn med grönsaker i soyasås med cashewnötter serveras med jasminris & koriander",
+          "diet": "veg"
+        }
+      ],
       "note": "",
-      "problem": "2026-12-28: page read, but no menu for today",
       "holiday": {
         "date": "2026-12-28",
         "kind": "stretch"
