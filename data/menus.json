@@ -1,7 +1,7 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "kind": "stretch"
   },
   "places": [
@@ -24,9 +24,9 @@
         }
       ],
       "note": "Earth is the vegetarian station.",
-      "problem": "2026-12-28: page read, but no menu for today",
+      "problem": "2026-12-29: page read, but no menu for today",
       "holiday": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "kind": "stretch"
       }
     },
@@ -39,8 +39,8 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-28",
-      "readAt": "2026-12-28T09:50:41.124Z",
+      "menuDate": "2026-12-29",
+      "readAt": "2026-12-29T05:20:42.012Z",
       "items": [
         {
           "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
@@ -52,13 +52,13 @@
           "text": "Veckans special: VEG Caesarsallad – romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
         },
         {
-          "text": "Kött: Viltpannbiff med potatispuré, svampgräddsås, rårörda lingon & saltgurka"
+          "text": "Kött: Kooperativets Biffstroganoff med bryntachampinjoner toppad med syrad grädde och persilja serveras med krämigtpotatismos"
         },
         {
-          "text": "Fisk: Stekt panerad sejfile serveras med potatismos, romsås, brynt smör samt citron och örter"
+          "text": "Fisk: Fisk & skaldjursgryta serveras meddillkokt potatis, saffransaioli, skaldjur och krutonger"
         },
         {
-          "text": "Indiskt: Indisk · Kooperativetsklassiska Butter Chicken – indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
+          "text": "Indiskt: Kooperativets klassiska Butter Chicken – indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
         },
         {
           "text": "Vegetarisk: Kooperativets klassiska Butter Halloumi–indisk gryta med friterad halloumi serveras med rostad mandel, koriander, Naan samt feffakräm 1/5",
@@ -76,14 +76,14 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-28",
-      "readAt": "2026-12-28T05:20:44.691Z",
+      "menuDate": "2026-12-29",
+      "readAt": "2026-12-29T05:20:42.012Z",
       "items": [
         {
-          "text": "Wallenbergare · Brynt smör – Lingon – Ärtor – Potatispuré"
+          "text": "Korean Fried chicken · Kålsallad – Srirachamajonnäs – Jasminris – Koriander"
         },
         {
-          "text": "Pocherad Kolja · Rödbetor – Kapris – Brynt smör – Dillkokt potatis"
+          "text": "Pocherad Kolja · Vitvinssås – Fänkålscrudité – Potatispuré"
         },
         {
           "text": "Korean blomkål · Kålsallad – Srirachamajonnäs – Jasminris – Koriander",
@@ -101,8 +101,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-28",
-      "readAt": "2026-12-28T05:20:44.691Z",
+      "menuDate": "2026-12-29",
+      "readAt": "2026-12-29T05:20:42.012Z",
       "items": [],
       "note": "",
       "closed": {
@@ -131,14 +131,14 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-28",
-      "readAt": "2026-12-28T07:20:43.182Z",
+      "menuDate": "2026-12-29",
+      "readAt": "2026-12-29T05:20:42.012Z",
       "items": [
         {
-          "text": "Fried chicken: Friterad kyckling med chilimajo och jordnötssås, serveras med morot- och vitkålssallad samt jasminris."
+          "text": "Bao buns: Bao buns med sidfläsk, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo."
         },
         {
-          "text": "Vegetarisk: Friterad dumplings med chili mayo och jordnötssås, serveras med morot och vitkålssallad samt jasminris.",
+          "text": "Vegetarisk: Bao buns med tofu, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo.",
           "diet": "veg"
         },
         {
@@ -224,17 +224,17 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-28",
-      "readAt": "2026-12-28T05:20:44.691Z",
+      "menuDate": "2026-12-29",
+      "readAt": "2026-12-29T05:20:42.012Z",
       "items": [
         {
-          "text": "Tandoori Tikka Boti · kycklingfilé marinerad i lime, yoghurt och tandoori masala, i tandoorisås"
+          "text": "Chicken Shahi Korma · krämig kycklingfilégryta med malda pistage- och cashewnötter"
         },
         {
-          "text": "Lamb Punjabi Curry · lamm i sås av lök, tomat, paprika, ingefära, koriander och grön chili"
+          "text": "Lamb Chana Boti · lamm med kikärtor, tomat, färsk koriander, mynta och lime"
         },
         {
-          "text": "Baingan Mirch Masala · aubergine, paprika, tomat, kryddor och koriander",
+          "text": "Dal Zucchini · lätt kryddad linsgryta med zucchini, vitlök och ingefära",
           "diet": "vegan"
         }
       ],
@@ -380,9 +380,9 @@
       "readAt": null,
       "items": [],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-28: \"LUNCH PRICE\" heading not found",
+      "problem": "2026-12-29: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-28",
+        "date": "2026-12-29",
         "kind": "stretch"
       }
     },
