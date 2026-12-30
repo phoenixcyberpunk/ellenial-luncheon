@@ -68,26 +68,21 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-29",
-      "readAt": "2026-12-29T05:20:42.012Z",
+      "menuDate": "2026-12-30",
+      "readAt": "2026-12-30T06:50:38.772Z",
       "items": [
         {
-          "text": "Korean Fried chicken · Kålsallad – Srirachamajonnäs – Jasminris – Koriander"
+          "text": "Högrevschili · Avokadokräm – Jasminris – Nachochips – Koriander"
         },
         {
-          "text": "Pocherad Kolja · Vitvinssås – Fänkålscrudité – Potatispuré"
+          "text": "Pankostekt fångst · Gubbröra – Kavringssmul – Brynt smör – Pepparrot – Dillkokt potatis"
         },
         {
           "text": "Korean blomkål · Kålsallad – Srirachamajonnäs – Jasminris – Koriander",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-30: week heading not found",
-      "holiday": {
-        "date": "2026-12-30",
-        "kind": "stretch"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -221,26 +216,21 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-29",
-      "readAt": "2026-12-29T05:20:42.012Z",
+      "menuDate": "2026-12-30",
+      "readAt": "2026-12-30T06:50:38.772Z",
       "items": [
         {
-          "text": "Chicken Shahi Korma · krämig kycklingfilégryta med malda pistage- och cashewnötter"
+          "text": "Chicken Chettinad · sydindisk kycklinggryta i pepprig kryddblandning med kokos"
         },
         {
-          "text": "Lamb Chana Boti · lamm med kikärtor, tomat, färsk koriander, mynta och lime"
+          "text": "Keema Matter · kryddstark gryta med lammfärs och gröna ärtor"
         },
         {
-          "text": "Dal Zucchini · lätt kryddad linsgryta med zucchini, vitlök och ingefära",
+          "text": "Pancharatan Dal · linsgryta på fem sorters linser med spiskummin, vitlök och koriander",
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-30: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2026-12-30",
-        "kind": "stretch"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
