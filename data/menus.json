@@ -32,32 +32,13 @@
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
       "menuDate": "2026-12-30",
-      "readAt": "2026-12-30T05:20:48.643Z",
-      "items": [
-        {
-          "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
-        },
-        {
-          "text": "Veckans special: Västkust Caesarsallad – romansallad toppad med räkor & rökt lax serveras med caesardressing, riven grana padano, sardeller samt krutonger"
-        },
-        {
-          "text": "Veckans special: VEG Caesarsallad – Romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
-        },
-        {
-          "text": "Kött: 16h rök gårdsgris med krämigt mos smaksatt med västerbottenost samt plommongräddsky"
-        },
-        {
-          "text": "Fisk: Havets Wallenbergare serveras med potatispuré, brynt smör, rårörda lingon, gröna ärtor, samt citron och örtsallad"
-        },
-        {
-          "text": "Indiskt: Kooperativets klassiska Butter Chicken –indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samtfeffakräm chili 1/5"
-        },
-        {
-          "text": "Vegetarisk: Kooperativets klassiska Butter Halloumi–indisk gryta med friterad halloumi serveras med rostad mandel, koriander, Naan samt feffakräm 1/5",
-          "diet": "veg"
-        }
-      ],
-      "note": ""
+      "readAt": "2026-12-30T10:50:55.410Z",
+      "items": [],
+      "note": "",
+      "closed": {
+        "note": "STÄNGT",
+        "since": "2026-12-30"
+      }
     },
     {
       "id": "bistrot",
