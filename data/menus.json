@@ -1,7 +1,7 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "kind": "stretch"
   },
   "places": [
@@ -12,21 +12,13 @@
       "lat": 57.7112,
       "lon": 11.94633,
       "kind": "daily",
-      "menuDate": "2026-12-22",
-      "readAt": "2026-12-22T05:20:18.930Z",
-      "items": [
-        {
-          "text": "Metal: Grillad kycklinglår - rostad potatis – chimichurri - pepparmajonnäs"
-        },
-        {
-          "text": "Earth: Pokebowl – marinerad tonfisk - chilimajonnäs - rainbow greens – limevinägrett - jordnöt (veg option: tofu)",
-          "diet": "veg"
-        }
-      ],
+      "menuDate": null,
+      "readAt": null,
+      "items": [],
       "note": "Earth is the vegetarian station.",
-      "problem": "2026-12-29: page read, but no menu for today",
+      "problem": "2026-12-30: page read, but no menu for today",
       "holiday": {
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "kind": "stretch"
       }
     },
@@ -39,8 +31,8 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-29",
-      "readAt": "2026-12-29T05:20:42.012Z",
+      "menuDate": "2026-12-30",
+      "readAt": "2026-12-30T05:20:48.643Z",
       "items": [
         {
           "text": "Sallader: Caesarsallad – romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
@@ -49,16 +41,16 @@
           "text": "Veckans special: Västkust Caesarsallad – romansallad toppad med räkor & rökt lax serveras med caesardressing, riven grana padano, sardeller samt krutonger"
         },
         {
-          "text": "Veckans special: VEG Caesarsallad – romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
+          "text": "Veckans special: VEG Caesarsallad – Romansallad toppad med friterad haloumi och grillade grönsaker serveras med caesardressing, riven grana padano samt krutonger"
         },
         {
-          "text": "Kött: Kooperativets Biffstroganoff med bryntachampinjoner toppad med syrad grädde och persilja serveras med krämigtpotatismos"
+          "text": "Kött: 16h rök gårdsgris med krämigt mos smaksatt med västerbottenost samt plommongräddsky"
         },
         {
-          "text": "Fisk: Fisk & skaldjursgryta serveras meddillkokt potatis, saffransaioli, skaldjur och krutonger"
+          "text": "Fisk: Havets Wallenbergare serveras med potatispuré, brynt smör, rårörda lingon, gröna ärtor, samt citron och örtsallad"
         },
         {
-          "text": "Indiskt: Kooperativets klassiska Butter Chicken – indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
+          "text": "Indiskt: Kooperativets klassiska Butter Chicken –indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samtfeffakräm chili 1/5"
         },
         {
           "text": "Vegetarisk: Kooperativets klassiska Butter Halloumi–indisk gryta med friterad halloumi serveras med rostad mandel, koriander, Naan samt feffakräm 1/5",
@@ -90,7 +82,12 @@
           "diet": "veg"
         }
       ],
-      "note": ""
+      "note": "",
+      "problem": "2026-12-30: week heading not found",
+      "holiday": {
+        "date": "2026-12-30",
+        "kind": "stretch"
+      }
     },
     {
       "id": "cuckoosnest",
@@ -101,8 +98,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-29",
-      "readAt": "2026-12-29T05:20:42.012Z",
+      "menuDate": "2026-12-30",
+      "readAt": "2026-12-30T05:20:48.643Z",
       "items": [],
       "note": "",
       "closed": {
@@ -131,14 +128,14 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-29",
-      "readAt": "2026-12-29T05:20:42.012Z",
+      "menuDate": "2026-12-30",
+      "readAt": "2026-12-30T05:20:48.643Z",
       "items": [
         {
-          "text": "Bao buns: Bao buns med sidfläsk, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo."
+          "text": "Asiatisk: (Pad Thai) Wokade risnudlar med kyckling, grönsaker, chilli, lime, jordnötter och ägg."
         },
         {
-          "text": "Vegetarisk: Bao buns med tofu, inlagd morot och rättika, hoisinsås, jordnötter, chili, koriander och chili mayo, serveras med pommes frites samt koriander och jalapenomajo.",
+          "text": "Vegetarisk: Vegetarisk dumplings med panang curry i kokosmjölk med grönsaker och limeblad serveras med jasminris.",
           "diet": "veg"
         },
         {
@@ -238,7 +235,12 @@
           "diet": "vegan"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
+      "problem": "2026-12-30: \"Nästa Veckas Meny\" tab not found",
+      "holiday": {
+        "date": "2026-12-30",
+        "kind": "stretch"
+      }
     },
     {
       "id": "mimolett",
@@ -380,9 +382,9 @@
       "readAt": null,
       "items": [],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-29: \"LUNCH PRICE\" heading not found",
+      "problem": "2026-12-30: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-29",
+        "date": "2026-12-30",
         "kind": "stretch"
       }
     },
