@@ -82,27 +82,24 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-30",
-      "readAt": "2026-12-30T06:50:38.772Z",
+      "menuDate": "2026-12-31",
+      "readAt": "2026-12-31T05:50:44.358Z",
       "items": [
         {
-          "text": "Högrevschili · Avokadokräm – Jasminris – Nachochips – Koriander"
+          "text": "Högrevsburgare · Chilimayo – Lökringar – Sallad – Tomat – Pepperjackost – Pommes – Briochbröd"
         },
         {
-          "text": "Pankostekt fångst · Gubbröra – Kavringssmul – Brynt smör – Pepparrot – Dillkokt potatis"
+          "text": "Halstrad Kolja · Sparrisrisotto – Vitvinssås – Fänkålscrudité"
         },
         {
-          "text": "Korean blomkål · Kålsallad – Srirachamajonnäs – Jasminris – Koriander",
+          "text": "Torsdags Dessert!"
+        },
+        {
+          "text": "fre: Pannoumiburgare",
           "diet": "veg"
         }
       ],
-      "note": "",
-      "problem": "2026-12-31: week heading not found",
-      "holiday": {
-        "date": "2026-12-31",
-        "kind": "red",
-        "name": "Nyårsafton"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -229,27 +226,21 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-30",
-      "readAt": "2026-12-30T06:50:38.772Z",
+      "menuDate": "2026-12-31",
+      "readAt": "2026-12-31T05:50:44.358Z",
       "items": [
         {
-          "text": "Chicken Chettinad · sydindisk kycklinggryta i pepprig kryddblandning med kokos"
+          "text": "Aam Chicken · kycklingfilé i fruktig sås med kokosmjölk, mango, mynta och grön chili"
         },
         {
-          "text": "Keema Matter · kryddstark gryta med lammfärs och gröna ärtor"
+          "text": "Kolhapuri Gosht · het lammrätt med svartpeppar, kokosmjölk och koriander"
         },
         {
-          "text": "Pancharatan Dal · linsgryta på fem sorters linser med spiskummin, vitlök och koriander",
-          "diet": "vegan"
+          "text": "Paneer Khumbi Masala · paneer och svamp i mustig tomat- och löksås",
+          "diet": "veg"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2026-12-31: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2026-12-31",
-        "kind": "red",
-        "name": "Nyårsafton"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
