@@ -1,9 +1,9 @@
 {
   "about": "Written by scripts/read-menus.mjs. Menus come from each restaurant’s own website.",
   "day": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "kind": "red",
-    "name": "Nyårsafton"
+    "name": "Nyårsdagen"
   },
   "places": [
     {
@@ -17,11 +17,11 @@
       "readAt": null,
       "items": [],
       "note": "Earth is the vegetarian station.",
-      "problem": "2026-12-31: page read, but no menu for today",
+      "problem": "2027-01-01: page read, but no menu for today",
       "holiday": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "kind": "red",
-        "name": "Nyårsafton"
+        "name": "Nyårsdagen"
       }
     },
     {
@@ -33,41 +33,35 @@
       "price": "139 kr",
       "includes": "salad buffet, bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-31",
-      "readAt": "2026-12-31T05:20:57.138Z",
+      "menuDate": "2027-01-01",
+      "readAt": "2027-01-01T05:20:35.087Z",
       "items": [
         {
-          "text": "Sallader: Caesarsallad– romansallad toppad med kyckling & bacon, serveras med caesardressing,riven grana padano, sardeller samt krutonger"
+          "text": "Sallader: Caesarsallad– Romansallad toppad med kyckling & bacon, serveras med caesardressing, riven grana padano, sardeller samt krutonger"
         },
         {
-          "text": "Sallader: Västkust Caesarsallad – romansallad toppad med räkor & rökt lax serveras med caesardressing, riven grana padano, sardeller samt krutonger"
-        },
-        {
-          "text": "Veckans special: KooperativetsTantanmen Ramen Kryddad med chili & sesambuljong, serveras med odonnudlar,malen kycklingfärs, grillad pak choi samt bakad ägg och koriander"
+          "text": "Veckans special: KooperativetsTantanmen Ramen Kryddad med chili & sesambuljong, serveras med odonnudlar, malen kycklingfärs, grillad pak choi samt bakad ägg och koriander"
         },
         {
           "text": "Veckans special: KooperativetsTantanmen Ramen Kryddad med chili & sesambuljong, serveras med odonnudlar, tofu, grillad pak choi samt bakad ägg och koriander"
         },
         {
-          "text": "Kött: Nattbakad högrev Boeuf Bourguignon med ragu på brynt svamp, brässerad lök & bacon serveras med potatispuré"
+          "text": "Kött: Fredagsgrillen – Kolgrillad kalvrostbiff med pommes & bea såklart"
         },
         {
-          "text": "Fisk: Stekt panerad sejfile serveras med klyftpotatis, fetaosttzatziki samt citron och örter"
+          "text": "Fisk: Havets Wallenbergare serveras med potatismos, skaldjursröra samt citron och örter"
         },
         {
-          "text": "Världen: (Burgaren går att få med halloumi)"
+          "text": "Världen: Steak Sandwich · – 16h rökt gårdsgris pårostat surdegsbröd toppad med brynt lök, svartpepparmajonnäs & krämig svampsås samt frasiga parmesan pommes"
         },
         {
-          "text": "Världen: Tripple cheese burger, Kolgrillad högrevsburgare toppad med cheddar, mozzarella & pepparjack i briochebrödmed fermenterad chilimajonnäs, rödlök & krispig sallad serveras med frasiga country fries"
+          "text": "East asia: Nasigoreng – Stekt ris smaksatt med Sambal oelek & soja toppad med pankofriterade räkor & grillad kyckling bakat ägg samt stekta grönsaker & koriander"
         },
         {
-          "text": "East asia: Sticky chicken - kyckling i hosinsås med krämig kålsallad serveras med jasminris, koriander & rostade sesamfrön chili1/5’"
+          "text": "Indiskt: Indien dirty fries –friterad kyckling på frasiga pommes smaksatta med tandoori, kachumbersallad samt majonnäs smaksatt med grön chili & mynta samt koriander"
         },
         {
-          "text": "Indiskt: Kooperativets klassiska Butter Chicken –indisk gryta med majskyckling serveras med rostad mandel, koriander, Naan samt feffakräm chili 1/5"
-        },
-        {
-          "text": "Vegetarisk: Kooperativetsklassiska Butter Halloumi– indisk gryta med friterad halloumi serveras med rostad mandel, koriander, Naan samt feffakräm 1/5",
+          "text": "Vegetarisk: Nasigoreng – Stekt ris smaksatt med Sambal oelek & soja toppad med friterad tofu, bakat ägg samt stekta grönsaker & koriander",
           "diet": "veg"
         }
       ],
@@ -82,21 +76,14 @@
       "price": "139 kr",
       "includes": "salad buffet, sourdough bread, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-31",
-      "readAt": "2026-12-31T05:50:44.358Z",
+      "menuDate": "2027-01-01",
+      "readAt": "2027-01-01T05:20:35.087Z",
       "items": [
         {
-          "text": "Högrevsburgare · Chilimayo – Lökringar – Sallad – Tomat – Pepperjackost – Pommes – Briochbröd"
+          "text": "Nattbakat högrev · Kantarellrisotto – Rödvinssky – Rucola& Rödlök"
         },
         {
-          "text": "Halstrad Kolja · Sparrisrisotto – Vitvinssås – Fänkålscrudité"
-        },
-        {
-          "text": "Torsdags Dessert!"
-        },
-        {
-          "text": "fre: Pannoumiburgare",
-          "diet": "veg"
+          "text": "Laxfärsbiff · Hollandaise – Gurka & rädissallad – Rostad potatis"
         }
       ],
       "note": ""
@@ -110,8 +97,8 @@
       "price": "195 kr",
       "includes": "salad buffet, coffee, tea and cake",
       "kind": "daily",
-      "menuDate": "2026-12-31",
-      "readAt": "2026-12-31T05:20:57.138Z",
+      "menuDate": "2027-01-01",
+      "readAt": "2027-01-01T05:20:35.087Z",
       "items": [],
       "note": "",
       "closed": {
@@ -140,8 +127,8 @@
       "price": "135 kr",
       "includes": "homemade bread, salad buffet, coffee and cake",
       "kind": "daily",
-      "menuDate": "2026-12-31",
-      "readAt": "2026-12-31T05:20:57.138Z",
+      "menuDate": "2027-01-01",
+      "readAt": "2027-01-01T05:20:35.087Z",
       "items": [
         {
           "text": "Poke bowl: Ponzu marinerad lax eller räkor med sesamfrön, sushiris, romansallad, sojabönor, rädisa, picklad rödlök, mango och avokado, serveras med chili majo och koriander."
@@ -226,17 +213,17 @@
       "price": "129 kr",
       "includes": "lunch naan, rice, salad and water",
       "kind": "daily",
-      "menuDate": "2026-12-31",
-      "readAt": "2026-12-31T05:50:44.358Z",
+      "menuDate": "2027-01-01",
+      "readAt": "2027-01-01T05:20:35.087Z",
       "items": [
         {
-          "text": "Aam Chicken · kycklingfilé i fruktig sås med kokosmjölk, mango, mynta och grön chili"
+          "text": "Malvani Chicken · kycklingfilé i sås av kokoskräm, röd chili och Malvani masala"
         },
         {
-          "text": "Kolhapuri Gosht · het lammrätt med svartpeppar, kokosmjölk och koriander"
+          "text": "Fish Tikka · marinerad, grillad laxfilé i husets kryddor, med tandoorisås"
         },
         {
-          "text": "Paneer Khumbi Masala · paneer och svamp i mustig tomat- och löksås",
+          "text": "Mix Veg Korma · säsongens grönsaker i krämig kormasås med kokosmjölk och nötter",
           "diet": "veg"
         }
       ],
@@ -382,11 +369,11 @@
       "readAt": null,
       "items": [],
       "note": "Ericsson's restaurant, open to everyone. Three dishes a day, one usually vegetarian; menu in English.",
-      "problem": "2026-12-31: \"LUNCH PRICE\" heading not found",
+      "problem": "2027-01-01: \"LUNCH PRICE\" heading not found",
       "holiday": {
-        "date": "2026-12-31",
+        "date": "2027-01-01",
         "kind": "red",
-        "name": "Nyårsafton"
+        "name": "Nyårsdagen"
       }
     },
     {
