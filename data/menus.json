@@ -86,13 +86,7 @@
           "text": "Laxfärsbiff · Hollandaise – Gurka & rädissallad – Rostad potatis"
         }
       ],
-      "note": "",
-      "problem": "2027-01-01: week heading not found",
-      "holiday": {
-        "date": "2027-01-01",
-        "kind": "red",
-        "name": "Nyårsdagen"
-      }
+      "note": ""
     },
     {
       "id": "cuckoosnest",
@@ -233,13 +227,7 @@
           "diet": "veg"
         }
       ],
-      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr.",
-      "problem": "2027-01-01: \"Nästa Veckas Meny\" tab not found",
-      "holiday": {
-        "date": "2027-01-01",
-        "kind": "red",
-        "name": "Nyårsdagen"
-      }
+      "note": "Menu 4 of 4 this week. Always on: Subzi thali 139 kr (can be made vegan), palak paneer 139 kr, butter chicken, rogan josh and more, 139–165 kr."
     },
     {
       "id": "mimolett",
